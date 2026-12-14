@@ -1,0 +1,1981 @@
+{
+  "baseline": "20261213_1317_simple_left_clearance",
+  "source": "USC-PSI-Lab/SIMPLE-decoupled-wbc-MP",
+  "revision": "1f337278c9e8753c98c3c09cdb2bf16ad9d699a6",
+  "cases": {
+    "215": {
+      "dls_rounds": 3,
+      "selected": "s1_G03",
+      "inputs": {
+        "info.json": "38b5c6784d2ac499977b23e83f84170c43acd98caa7faa6130ef0c6f4c465540",
+        "215.json": "35ea35c8ca4111a8563820399f5978928383ef278df53b16435741401f001bde",
+        "episode_000215.parquet": "b3705089b550d6dae636f206d7cf515c5d7258c50b2095d67b19e93af4339999"
+      },
+      "attempts": {
+        "s0_G00": {
+          "steps": 1344,
+          "initial_sha": "b1d077317e7316b587ba8b23f73ae706c8897743aa9340d827a4e2909c0c6f2d",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "76cbda4fa6f9ea2319b765520af9ac52d3fb5afcb55037bb3ce9500a208eea9c",
+          "motor_sha": "c8c448b5aa10bc41c03e4615cd6162bb8919543aa0f63f241c24d00ee9f8e0f3",
+          "trace_sha": "41271808579dc573e64eaa7cbbd7c95532829721c023020f4f3bbf33c4229297",
+          "force_sha": "ccaae25724a0d5726a6b27b24acb515e725c0ed1051f210f77e3f2e1ad87ddae",
+          "other_force_sha": "21d8bd7bb5c1965ebdacc8a41fbff55077493de1070e8000fbf33ac45911246b",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0563381485982049,
+            "body_speed_p95": 1.0233319257618096,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.0027783111083949643,
+            "grip_peak": 13.67611838150494,
+            "external_peak": 2.1519726198747553,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.039749127476778626,
+            "peak_linear_last_300ms": 0.15252368455458887,
+            "peak_angular_last_300ms": 4.227457115297117,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0014652262169655428
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.040151408819520805,
+              "p95": 0.05794806304195587,
+              "maximum": 0.05812472660216585,
+              "end": 0.050567974314473026
+            },
+            "wrist_rad": {
+              "rms": 0.16814192819862211,
+              "p95": 0.2203256037650902,
+              "maximum": 0.22213157986033408,
+              "end": 0.19600529545185458
+            },
+            "root_xy_m": {
+              "rms": 0.016414071076049443,
+              "p95": 0.026593072385709213,
+              "maximum": 0.027280806304601432,
+              "end": 0.012547542111221008
+            },
+            "body_rad": {
+              "rms": 0.10296147678649485,
+              "p95": 0.13619296361460964,
+              "maximum": 0.13720732447018755,
+              "end": 0.11449830453263989
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_G01": {
+          "steps": 1344,
+          "initial_sha": "251ca6ae050e21da32a366a6a46d1da0b44694f038c6bac3d5d1a39844a74f07",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "7abdf758451dad9fc62d60a47184f9523b6efe61cca6242da30de07fff11a6b4",
+          "motor_sha": "ac549964aadd80450ad9248fae1b803ca9024ebf712b10bdfbb8b1b6b34df610",
+          "trace_sha": "f785e4c15525b3d7f40ef90f94c6394af13f697d99abcc0749930d1fe1e18df7",
+          "force_sha": "88acdc6f6b304fd97bb3d0db82e309b88c8e8273b040092f966befd72aad44d4",
+          "other_force_sha": "f880a5e7ba16c5d12b97129cf083a5ba64cf085ef06b0a1655e3a2544c549f64",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0563381485982049,
+            "body_speed_p95": 1.0233319257618096,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.002777336967178105,
+            "grip_peak": 13.79320264029323,
+            "external_peak": 2.3416175422254777,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.04856672367279848,
+            "peak_linear_last_300ms": 0.15203300811019677,
+            "peak_angular_last_300ms": 3.9068978431892156,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0010364365783765983
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03991178429482728,
+              "p95": 0.05765682031247657,
+              "maximum": 0.05776635841410543,
+              "end": 0.05019313476358057
+            },
+            "wrist_rad": {
+              "rms": 0.16788264984332021,
+              "p95": 0.21972530622644534,
+              "maximum": 0.22212091407686327,
+              "end": 0.1954270200444133
+            },
+            "root_xy_m": {
+              "rms": 0.016191403592090144,
+              "p95": 0.02648793155205836,
+              "maximum": 0.027109644437087955,
+              "end": 0.011621764071326552
+            },
+            "body_rad": {
+              "rms": 0.10296238236303894,
+              "p95": 0.13619132245078042,
+              "maximum": 0.13723668469624956,
+              "end": 0.11458776612584591
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_G02": {
+          "steps": 1344,
+          "initial_sha": "edc1d016f422ad8b150820667c8c41a9f131345e7eb68ecf4c73a3cfe3a3c22d",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "975e7e2e80fe0c5c7d4884b142968aed7e5fdc3ad026d0f4c76851de1a8540f0",
+          "motor_sha": "c2e4f99776402d8cc4a4ad3cfe4c87ba37f687ac2d1567b228e01ea6645765fa",
+          "trace_sha": "b77b55156b3a7dc5b136302103564ecc9c47c92c84a3656f9dbe9509317cc186",
+          "force_sha": "5e4fda7741ba6912b9ce26a43ef7e9a872e8f3e499c4babafec7ae6828cb05bc",
+          "other_force_sha": "c79eecff3ea74092af1043c5363d5cf7d4942996b5a41d63e165c9769d9cf5fe",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0563381485982049,
+            "body_speed_p95": 1.0233319257618096,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.0027783111083949643,
+            "grip_peak": 14.047933912728679,
+            "external_peak": 2.119710368888695,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.04677429505797321,
+            "peak_linear_last_300ms": 0.15381410597590353,
+            "peak_angular_last_300ms": 3.92354618319442,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0026758144639733583
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.0400373023402699,
+              "p95": 0.05774272314694452,
+              "maximum": 0.05789782565359942,
+              "end": 0.050523571059216496
+            },
+            "wrist_rad": {
+              "rms": 0.1680069718205285,
+              "p95": 0.22016214744529097,
+              "maximum": 0.22313250565541862,
+              "end": 0.19527808312572656
+            },
+            "root_xy_m": {
+              "rms": 0.01623582207586481,
+              "p95": 0.02643713054316934,
+              "maximum": 0.027084082169134847,
+              "end": 0.011694943253086294
+            },
+            "body_rad": {
+              "rms": 0.10295617447684838,
+              "p95": 0.13617975070829086,
+              "maximum": 0.1372488103314278,
+              "end": 0.11456204889016773
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_G03": {
+          "steps": 1344,
+          "initial_sha": "1482ed30d8013edf6d02c1e2b823776cc700ade538b4e1f273ffbfba8081c24e",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "4dd87605c3a71439a9ba8624addff0ef4cddfe5f21389b744c73c58aeac23750",
+          "motor_sha": "e7c5e35594869952d392104cb57db94d7e963b819935265b448c0cc37ac14786",
+          "trace_sha": "15b7913b122be0574a2f00252717e48a01c1406f71135490124d708dc0abc8fa",
+          "force_sha": "49d3cefac9df4b24822872756240c353e7588e4ee27a83b5f0510b019d3bf0a9",
+          "other_force_sha": "a6faaf26e20b53631ddde546753e9326a008c3f2148776ebfcf02e048ccc9ac3",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0563381485982049,
+            "body_speed_p95": 1.0233319257618096,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.0027783111083949643,
+            "grip_peak": 13.587924292745653,
+            "external_peak": 1.9701833274645715,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.04079533450461311,
+            "peak_linear_last_300ms": 0.1594590496165408,
+            "peak_angular_last_300ms": 4.4263753188582395,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0016944954447003502
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04015540411955064,
+              "p95": 0.057991589824026496,
+              "maximum": 0.058136163846652295,
+              "end": 0.05056269190390163
+            },
+            "wrist_rad": {
+              "rms": 0.16806349514196903,
+              "p95": 0.2195190256901935,
+              "maximum": 0.22210674920808254,
+              "end": 0.19660149866160273
+            },
+            "root_xy_m": {
+              "rms": 0.016436213521922968,
+              "p95": 0.026616060804785582,
+              "maximum": 0.0273129936061104,
+              "end": 0.012573475701557334
+            },
+            "body_rad": {
+              "rms": 0.10295591574738282,
+              "p95": 0.13617950234581142,
+              "maximum": 0.1372088894708736,
+              "end": 0.11451677378381162
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_G04": {
+          "steps": 1344,
+          "initial_sha": "830d21652ee0e2ac83a9297d1683f055f7b21fbe2869b416430dc45c8310b71c",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "8da37a940477a13dcf36bbdaf89edcc6cd6771913c9522f4e0c13d08cf722bce",
+          "motor_sha": "872d1be828e3c826b10cabc88ca8b00150725bfc35856d1fc5232bfd638417f9",
+          "trace_sha": "8835b1240f49dbb4496d424de98f146ec02b610bbf59890c32905cbde5e34875",
+          "force_sha": "c41b013738b6b7a78fcd15fce87ed3dd9ef11b1ba9a165be85c2e4004c71a4b3",
+          "other_force_sha": "34b3e5fab3d7ca0b2d6189357662d4be3ed6d51d8ab1159e635a0f2bafb738b8",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0517322860661897,
+            "body_speed_p95": 1.0233319257618096,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.0027772691992388786,
+            "grip_peak": 16.433953446554447,
+            "external_peak": 1.2689983780828098,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.04227683186986457,
+            "peak_linear_last_300ms": 0.16559603490872785,
+            "peak_angular_last_300ms": 4.6014281686573675,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0018556943330193532
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04075788748564532,
+              "p95": 0.05902089497593879,
+              "maximum": 0.05919499925803959,
+              "end": 0.05108412369923409
+            },
+            "wrist_rad": {
+              "rms": 0.16923883689295371,
+              "p95": 0.2197823433569356,
+              "maximum": 0.22401440492128882,
+              "end": 0.19629340463126352
+            },
+            "root_xy_m": {
+              "rms": 0.01702979131314939,
+              "p95": 0.02783706399706368,
+              "maximum": 0.028510910467017883,
+              "end": 0.0128882987711194
+            },
+            "body_rad": {
+              "rms": 0.10285927086318705,
+              "p95": 0.13592357512235212,
+              "maximum": 0.13708532504777007,
+              "end": 0.11436393323015254
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_G05": {
+          "steps": 1344,
+          "initial_sha": "4843ed3c7eeb78c28b5287b66434a4e363db17841ae6d975b59d5de16d0fad78",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "05d1b90a6e1874613b46d36746aecf73b3bd2af681a1688d2d09db7bc2b05bd7",
+          "motor_sha": "b891ee835066707a1d92f86dddb91eb269b028a076c34426dba3e7fc7caef5fc",
+          "trace_sha": "17df4b92066e128975161d78a3998bd0d7d2b20b0e1651a63c3feb25556a166e",
+          "force_sha": "744cbee8bb9509f837c1d7f3cc2fd595962737a13ccc269e3b64a0bcedc23990",
+          "other_force_sha": "0ed2a211d97b53f549d10fc8354c1de1b8c31040450b54ffb97e844215a8a99c",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0563381485982049,
+            "body_speed_p95": 1.0233319257618096,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.0027783111083949643,
+            "grip_peak": 13.777116471152501,
+            "external_peak": 2.216610448904188,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.039037008578840376,
+            "peak_linear_last_300ms": 0.15890338381156333,
+            "peak_angular_last_300ms": 4.10441344110955,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0018894908611175598
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04003962514026148,
+              "p95": 0.05772929463267634,
+              "maximum": 0.05788912693328635,
+              "end": 0.05052817016072649
+            },
+            "wrist_rad": {
+              "rms": 0.16815486525457443,
+              "p95": 0.22066197268338636,
+              "maximum": 0.22320823792337102,
+              "end": 0.19600927802619808
+            },
+            "root_xy_m": {
+              "rms": 0.016224687713025026,
+              "p95": 0.026448311476867215,
+              "maximum": 0.027086157814342395,
+              "end": 0.011649846349294505
+            },
+            "body_rad": {
+              "rms": 0.10296296008705705,
+              "p95": 0.13617486898979722,
+              "maximum": 0.13725894497433896,
+              "end": 0.11460454676821595
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_G06": {
+          "steps": 1344,
+          "initial_sha": "777b6181e3053e7024b7a4739dcb4e6fa511da8325e78de6402d25b1fb309118",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "0ddf341f3ad8f3c6c170e6758ada99a046aa290038f26d6ae05065f265559146",
+          "motor_sha": "e7e14fe64950dd0198cf5754bdf43a45de8d9d5d81f58de986db3a0e3b5a4136",
+          "trace_sha": "e7364021f7544a19f7e25bf77d612010ffa0f5463ed392cb1d0c29be66414bca",
+          "force_sha": "d836c1e416f20d92459ea270766ddf6e3221d62a013e784e7382e6045306aeb6",
+          "other_force_sha": "61f356fd85a4300de7b276cf4d3da10a9a89c84268663585d16048468e0c4a3c",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0517322860661897,
+            "body_speed_p95": 1.01137349527068,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.0027772691992388786,
+            "grip_peak": 14.495022399915083,
+            "external_peak": 1.6087497022486692,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.07257099535051008,
+            "peak_linear_last_300ms": 0.12974753320875507,
+            "peak_angular_last_300ms": 3.6622124749508522,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0036964227847832154
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04084343127736938,
+              "p95": 0.059093969493149365,
+              "maximum": 0.059268742729583594,
+              "end": 0.051179554273499496
+            },
+            "wrist_rad": {
+              "rms": 0.16966486262713004,
+              "p95": 0.2207474774625962,
+              "maximum": 0.2256210976651491,
+              "end": 0.1965308522018434
+            },
+            "root_xy_m": {
+              "rms": 0.017076383267049397,
+              "p95": 0.02796472665800781,
+              "maximum": 0.028631821669256714,
+              "end": 0.012417694320147384
+            },
+            "body_rad": {
+              "rms": 0.10286159726410388,
+              "p95": 0.1359345190353636,
+              "maximum": 0.13711384595902784,
+              "end": 0.11444870398921068
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_G07": {
+          "steps": 1344,
+          "initial_sha": "92791a5c68799da35ca8c9aa15f1afb35d6a192d585d8bb911f8124f5857f858",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "deeba298248a608cc8d7fa2a6fb823974fb8bcfea490eba343a6250780e3f92f",
+          "motor_sha": "7579f1f63f1f008dccc61f5a0b6c391f50b1d4f78740b1abe68bacb791d4a119",
+          "trace_sha": "f1830cb9002903eb8b8b5c1f5d493589cce364412edd8658e7293856de9f63d8",
+          "force_sha": "2b4ec0a5f33d8b683438a2712d102d09b6d638685bab9152cbe968e89ae7c7c4",
+          "other_force_sha": "2980a93d693ff7f259cceb3dbf60bcf550c2bc5681feacdbe02b198d8a1ca7f5",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0563381485982049,
+            "body_speed_p95": 1.0233319257618096,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.002779297786948184,
+            "grip_peak": 13.879273794918802,
+            "external_peak": 2.179653531430452,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.0358586990420401,
+            "peak_linear_last_300ms": 0.13302880016963498,
+            "peak_angular_last_300ms": 3.3957322136548065,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0011322617981003313
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04012283623307839,
+              "p95": 0.057890448560238304,
+              "maximum": 0.058061974411889386,
+              "end": 0.05054686500297525
+            },
+            "wrist_rad": {
+              "rms": 0.16805344178519563,
+              "p95": 0.2203019054193804,
+              "maximum": 0.22207586217699699,
+              "end": 0.19521198805234546
+            },
+            "root_xy_m": {
+              "rms": 0.01638228654141318,
+              "p95": 0.02656030310833944,
+              "maximum": 0.027235600846211024,
+              "end": 0.012441963594307612
+            },
+            "body_rad": {
+              "rms": 0.10295371675587472,
+              "p95": 0.13619582039661526,
+              "maximum": 0.1372091942916798,
+              "end": 0.11446662193715693
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_G08": {
+          "steps": 1344,
+          "initial_sha": "e2bd13ec09aeb94496efb2171b8427cd5db18bf10437f51da5d7ac64881a9739",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "17823994c1a595a8d5f1b820ad5c837898291239e280838ebdff17b3093fc077",
+          "motor_sha": "0823339084c5c5138e93cf4149b92db9b3fd8ddced4303e52c4f196dbb802588",
+          "trace_sha": "ceac16bb586f5b0da16b81644100f13350fdf6d5cee50cce27eef94525a25a59",
+          "force_sha": "2e45ef03cf3f8976beb63e1bb8db291e7c6679f009de80b9758e26c48673c607",
+          "other_force_sha": "9fe6a199e2067e94f48aaf05539508b21a168d3fe0c55cc30b7f4d51fd653020",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0563381485982049,
+            "body_speed_p95": 1.0233319257618096,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.0027783111083949643,
+            "grip_peak": 14.436917539763932,
+            "external_peak": 1.8865078271019078,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.05664492707056697,
+            "peak_linear_last_300ms": 0.09152117253574492,
+            "peak_angular_last_300ms": 2.3594637643548344,
+            "opposition_last_1s": 1,
+            "min_final_2s_m": -0.0007398094786458254
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04004398598342628,
+              "p95": 0.057736745548318265,
+              "maximum": 0.057900731439189654,
+              "end": 0.05054992246147586
+            },
+            "wrist_rad": {
+              "rms": 0.16785405462747005,
+              "p95": 0.21994732730387842,
+              "maximum": 0.2232129416972932,
+              "end": 0.19453533682877105
+            },
+            "root_xy_m": {
+              "rms": 0.01624374286294571,
+              "p95": 0.026432133582764195,
+              "maximum": 0.027082634398754836,
+              "end": 0.011672843770953114
+            },
+            "body_rad": {
+              "rms": 0.10295634871816312,
+              "p95": 0.13622115977144253,
+              "maximum": 0.137262804217456,
+              "end": 0.11453045039692705
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_G09": {
+          "steps": 1344,
+          "initial_sha": "553ae4d1e103f41173d482715637c5bb0bd351ab75bfbb9915d8648cae51d8b4",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "78b6e4353bbd140dd91500237b990b0017e00590a31aa2c426bcd2ab1893a0a0",
+          "motor_sha": "5b8e35a0c38ac4ef108692732efdd0d44a25070e9a20c137f63ab1b2a3cde776",
+          "trace_sha": "eb95d183ff0860112e79b49436248fc1b9b671968021f4b032f7ffaa57c6a9cf",
+          "force_sha": "9efff12b91073da446326731bc3e501af6046de9695625fa21c911f42a4aaa25",
+          "other_force_sha": "3827e8bac2b002bdc153d0d05acd637684faa6ce63dc0dc13757e17d0625a337",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0517322860661897,
+            "body_speed_p95": 1.0129969612603957,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.0027770152835933206,
+            "grip_peak": 16.658299786435173,
+            "external_peak": 1.4210874158104236,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.05473170906364353,
+            "peak_linear_last_300ms": 0.14345914614159652,
+            "peak_angular_last_300ms": 3.6644978817622387,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0013350308039008496
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04065663330491109,
+              "p95": 0.058869440493779394,
+              "maximum": 0.059003755545610555,
+              "end": 0.051018565348325086
+            },
+            "wrist_rad": {
+              "rms": 0.16895870026073165,
+              "p95": 0.21976486516458826,
+              "maximum": 0.22419286807196226,
+              "end": 0.1953321153045038
+            },
+            "root_xy_m": {
+              "rms": 0.01693041424950534,
+              "p95": 0.027654636228783683,
+              "maximum": 0.028332090635184878,
+              "end": 0.01264358770819156
+            },
+            "body_rad": {
+              "rms": 0.10286314705343458,
+              "p95": 0.13595228684767874,
+              "maximum": 0.13711517257917483,
+              "end": 0.11434750769090851
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s0_fixed": {
+          "steps": 1344,
+          "initial_sha": "4af4f883af0951d9b6ddeaa40487006730ebd707509c1892fa4bcdb90c9a83e5",
+          "token_sha": "0fff6bf8ba73d8eb42ed5765d6cabc5ce01cda19e14cdc59c4a208d5ee187c6d",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "42bdb82d4b6b71ab8846cd9a614c59dd658cdaa3393a2ca259897bfe413d0767",
+          "motor_sha": "c20c406f024ce9119f0cef0b8d3e03c929a8620d4af458cf724445f8163d5c41",
+          "trace_sha": "6101fb4ae59a0f625b9ff84fa1380531833de14286c36dd045ccb4661051f752",
+          "force_sha": "f5798bcf38e2a1c184af534dde36540a32c180e2ea146bf67c2919c366a3ac69",
+          "other_force_sha": "70b635844c36dc87acd3368788909a1d547eafac5c7d30ba9da66aca410868e9",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21473881782999543,
+            "wrist_accel_p95": 1.0563381485982049,
+            "body_speed_p95": 1.0218185882414532,
+            "body_speed_peak": 1.415450770417509,
+            "foot_slip_p95": 0.0027783111083949643,
+            "grip_peak": 14.162065462802067,
+            "external_peak": 1.8704789804780655,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.07178325450995125,
+            "peak_linear_last_300ms": 0.14820167385214925,
+            "peak_angular_last_300ms": 3.737504620760003,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0009100336871448178
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04033692627536074,
+              "p95": 0.058320528522852175,
+              "maximum": 0.05850503046758005,
+              "end": 0.05072979424435833
+            },
+            "wrist_rad": {
+              "rms": 0.16810343178340195,
+              "p95": 0.21933951277942085,
+              "maximum": 0.22248820553466367,
+              "end": 0.19559691845913635
+            },
+            "root_xy_m": {
+              "rms": 0.01663519247608304,
+              "p95": 0.026974815559359266,
+              "maximum": 0.027695052638220616,
+              "end": 0.01261445450133605
+            },
+            "body_rad": {
+              "rms": 0.10291463018466697,
+              "p95": 0.13607537893207214,
+              "maximum": 0.13716412761383706,
+              "end": 0.11441463420851822
+            }
+          },
+          "body_sha": "418f4990b8c9ea573143f63df021415bf72fbd2b046b52439dd08f5892baf6b9"
+        },
+        "s1_G00": {
+          "steps": 1344,
+          "initial_sha": "0a59e7ea1e3aa95e1cb057cc7d3a43289c32be89ba92cfd9e75e45fea0261f6c",
+          "token_sha": "551eb5cc3c85a3b4548bc19a3ea69de61b1f3100ffb1fc170da7418a18b33796",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "9c4f83b7606c4a386eb1268de133df7e344f0b0f799b8906e3b4c9688a27802a",
+          "motor_sha": "e12432c160b5eb32e10f692a82659dafcf496b2ef4196e69ed695ca440f1cbff",
+          "trace_sha": "02688fbb36b363035ef76c54e511fd5f2aa3335d1f879d71f5f859bbce2d8c81",
+          "force_sha": "7ed6138b5a2b40c0b52fc2455c4cbbdbd48bcb941c059092604b566537aa159f",
+          "other_force_sha": "62a3fb0f8fb84036be983007c08c9624718d6e16499bf8382fa4a6b236e62f6e",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.2495292834402634,
+            "wrist_accel_p95": 1.0965063769073504,
+            "body_speed_p95": 1.0248846038382355,
+            "body_speed_peak": 1.5228939493193705,
+            "foot_slip_p95": 0.0028771905517421155,
+            "grip_peak": 19.181099288374405,
+            "external_peak": 4.771433361762854,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.007641205224824378,
+            "peak_linear_last_300ms": 0.022699348053316363,
+            "peak_angular_last_300ms": 0.16596756118616518,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.05511224475768384
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.041962128020979976,
+              "p95": 0.06032504916675547,
+              "maximum": 0.06074607849512105,
+              "end": 0.04831058137313432
+            },
+            "wrist_rad": {
+              "rms": 0.1394448573549027,
+              "p95": 0.20010106094482624,
+              "maximum": 0.20310707996874233,
+              "end": 0.14490538816009527
+            },
+            "root_xy_m": {
+              "rms": 0.016870071068741825,
+              "p95": 0.026691286768676634,
+              "maximum": 0.027143692524529337,
+              "end": 0.013454977758460837
+            },
+            "body_rad": {
+              "rms": 0.1023501946820928,
+              "p95": 0.13761351455178392,
+              "maximum": 0.13798500062073069,
+              "end": 0.10819646567334068
+            }
+          },
+          "body_sha": "dc76cf954c62f05bb7f0e07a39949af1ecd0d9941e54a4c177ddb563fb438d40"
+        },
+        "s1_G01": {
+          "steps": 1344,
+          "initial_sha": "251ca6ae050e21da32a366a6a46d1da0b44694f038c6bac3d5d1a39844a74f07",
+          "token_sha": "551eb5cc3c85a3b4548bc19a3ea69de61b1f3100ffb1fc170da7418a18b33796",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "602072a36319be4adc55662ac868cec2d1b3fc5f1c3d7a1d86b6888b8fa53f2d",
+          "motor_sha": "c354609c3a8670d82aeb944bc271df2c9dcbfd22eaabaa8a4a7b99d4ffe14e81",
+          "trace_sha": "a7866af19e72d01b12c5c3dd1c99824337b950205c72d247ce0de80940ab4829",
+          "force_sha": "18ea3665f192ea223e416ac0005fba55b2fbe1828f7cba8dddd5eddeb4b5e3a1",
+          "other_force_sha": "8de1182cc82f1bb31b3050ca278ee6ef5ba0ec72a0b82af3ae338f15caa87226",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.24728974503177029,
+            "wrist_accel_p95": 1.1044581048993471,
+            "body_speed_p95": 1.028264615761181,
+            "body_speed_peak": 1.5228939493193705,
+            "foot_slip_p95": 0.0028665218890331413,
+            "grip_peak": 18.219395964260553,
+            "external_peak": 4.944272294511663,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.009654229973026484,
+            "peak_linear_last_300ms": 0.024922643871510646,
+            "peak_angular_last_300ms": 0.16833299200637827,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.04011348083546562
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03954610005324568,
+              "p95": 0.05674101395127332,
+              "maximum": 0.057261487981610085,
+              "end": 0.04683973795212434
+            },
+            "wrist_rad": {
+              "rms": 0.13993023561395562,
+              "p95": 0.19590450064541468,
+              "maximum": 0.1987024377563263,
+              "end": 0.14333180255188255
+            },
+            "root_xy_m": {
+              "rms": 0.015883439963064832,
+              "p95": 0.025302716940791666,
+              "maximum": 0.025608883174019974,
+              "end": 0.010231026678521868
+            },
+            "body_rad": {
+              "rms": 0.10268757718494002,
+              "p95": 0.1380913274545062,
+              "maximum": 0.138443442696178,
+              "end": 0.10857261392456595
+            }
+          },
+          "body_sha": "dc76cf954c62f05bb7f0e07a39949af1ecd0d9941e54a4c177ddb563fb438d40"
+        },
+        "s1_G02": {
+          "steps": 1344,
+          "initial_sha": "e79267e2886c0e0a45529179bff0c85911e5848a41562c82dc83da324e4186d6",
+          "token_sha": "551eb5cc3c85a3b4548bc19a3ea69de61b1f3100ffb1fc170da7418a18b33796",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "3582c801a4451c7e22950fe7c47934c7a9417f0420fdc5ffcff78e88004998cb",
+          "motor_sha": "561f2e9f6be1d55a82b9411f2ee5d82bbf464ac18beb55099fd4cc57845a1709",
+          "trace_sha": "1decd8597c919c0b05d3eb24140d403f2284479f21aab9d15c240b0eeaccef2e",
+          "force_sha": "bbc04703eb1a367db33c25cffb3b6f0bdf798e1d7678547e2e38ed15d4030071",
+          "other_force_sha": "e7c3c677a2bdbf6a0d74ec74087cdebbf3769346abfbe3b58a9dc5406b64319b",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.2503653189877256,
+            "wrist_accel_p95": 1.1040615046675701,
+            "body_speed_p95": 1.0248846038382355,
+            "body_speed_peak": 1.5228939493193705,
+            "foot_slip_p95": 0.0028766355028830245,
+            "grip_peak": 19.34613903207587,
+            "external_peak": 5.1664787431380805,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.008056863511984601,
+            "peak_linear_last_300ms": 0.023527134039798624,
+            "peak_angular_last_300ms": 0.1669441757410391,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.04863507133223033
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04149059835317278,
+              "p95": 0.05939853813117303,
+              "maximum": 0.05991971009529963,
+              "end": 0.04810709317233889
+            },
+            "wrist_rad": {
+              "rms": 0.13821384776768272,
+              "p95": 0.19591981712560794,
+              "maximum": 0.1984795518901678,
+              "end": 0.14385906398194676
+            },
+            "root_xy_m": {
+              "rms": 0.016237526594318593,
+              "p95": 0.02574837890479982,
+              "maximum": 0.026036868384024046,
+              "end": 0.012346964990792141
+            },
+            "body_rad": {
+              "rms": 0.10240101415186222,
+              "p95": 0.13781924827943895,
+              "maximum": 0.1381765885807374,
+              "end": 0.10827888996426858
+            }
+          },
+          "body_sha": "dc76cf954c62f05bb7f0e07a39949af1ecd0d9941e54a4c177ddb563fb438d40"
+        },
+        "s1_G03": {
+          "steps": 1344,
+          "initial_sha": "399d1166b35334e359f32412d3fb6ebf25fdb220a7e6ae4ad63a7b0bffdf5c73",
+          "token_sha": "551eb5cc3c85a3b4548bc19a3ea69de61b1f3100ffb1fc170da7418a18b33796",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "8a387ca9fe95c683395d4370544a9f72cb2628ada216cc52a4406fa7968e4084",
+          "motor_sha": "2920968c207b4942a55ffa39203585334e52b7e270d425b3fc6cb773d200746d",
+          "trace_sha": "54416d2e4f5e7387d98e2f8adaf7bd419bd8d3c206217a89bbbaed29b7652805",
+          "force_sha": "bdf494fa4114d504d123e1ae7748350641e3549938504de73cd45a5851f4f0a2",
+          "other_force_sha": "1f5a32a5fa7582902e13926bc21906ae150b6fd04f3782f413bd06bc68d1392a",
+          "physical": true,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.25019626790350463,
+            "wrist_accel_p95": 1.097435585085511,
+            "body_speed_p95": 1.0238453788632007,
+            "body_speed_peak": 1.5228939493193705,
+            "foot_slip_p95": 0.0028748461022189585,
+            "grip_peak": 19.219441456249612,
+            "external_peak": 5.192377115546146,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": true,
+          "settle": {
+            "slip_last_s_m": 0.0069835512663368364,
+            "peak_linear_last_300ms": 0.021897652537337928,
+            "peak_angular_last_300ms": 0.14257075543474504,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.05728237068312492
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04182852036079247,
+              "p95": 0.060120163688749007,
+              "maximum": 0.06059901668794287,
+              "end": 0.048171335711869885
+            },
+            "wrist_rad": {
+              "rms": 0.1394312460456465,
+              "p95": 0.20025046330992297,
+              "maximum": 0.2035113447051522,
+              "end": 0.14521840983904555
+            },
+            "root_xy_m": {
+              "rms": 0.016853060003790495,
+              "p95": 0.026729324137678825,
+              "maximum": 0.027213923652954542,
+              "end": 0.013349300585127644
+            },
+            "body_rad": {
+              "rms": 0.10236005247693782,
+              "p95": 0.13762661669087212,
+              "maximum": 0.1380024924204054,
+              "end": 0.10822315264855918
+            }
+          },
+          "body_sha": "dc76cf954c62f05bb7f0e07a39949af1ecd0d9941e54a4c177ddb563fb438d40"
+        },
+        "s1_fixed": {
+          "steps": 1344,
+          "initial_sha": "4af4f883af0951d9b6ddeaa40487006730ebd707509c1892fa4bcdb90c9a83e5",
+          "token_sha": "551eb5cc3c85a3b4548bc19a3ea69de61b1f3100ffb1fc170da7418a18b33796",
+          "hand_sha": "749c8f4de54e2dba18387f418f181edf35ef0642755c977df5f95b787dc81f1d",
+          "integration_sha": "997a0d8d7279fe3d89b3ae1320a5d07fce28df3f100ab588f37d276029a25660",
+          "motor_sha": "23c93af07484e7e9a2c9eb13f725d8101c975f5a2531cc8c6f450ece564a40ad",
+          "trace_sha": "3fad11744fbf00b077a47b98eb4985e8c0893b09174bbb5e7d0f03cf25ac9cb1",
+          "force_sha": "9822e8786e32c86c0c5a5b1096e7839637116f2c5727d024f4a78cf01049d962",
+          "other_force_sha": "0c827cad4cfe0359de5ce26c2b6603f535e97bc85cf74866361394776735a6f6",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.24927287915064125,
+            "wrist_accel_p95": 1.0956158004968324,
+            "body_speed_p95": 1.0248846038382355,
+            "body_speed_peak": 1.5228939493193705,
+            "foot_slip_p95": 0.0028748461022189585,
+            "grip_peak": 19.111273849161307,
+            "external_peak": 5.128952478697106,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.0075514025614646235,
+            "peak_linear_last_300ms": 0.0224500331651564,
+            "peak_angular_last_300ms": 0.1649670065289727,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.05534218600905383
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.04156604906306697,
+              "p95": 0.05958056020261733,
+              "maximum": 0.06006882689571417,
+              "end": 0.04811225506209855
+            },
+            "wrist_rad": {
+              "rms": 0.13836876956103833,
+              "p95": 0.19672384812580096,
+              "maximum": 0.1992208238921872,
+              "end": 0.1446721238459036
+            },
+            "root_xy_m": {
+              "rms": 0.016395900864478733,
+              "p95": 0.025939340176348715,
+              "maximum": 0.026273262904338263,
+              "end": 0.012774740382864485
+            },
+            "body_rad": {
+              "rms": 0.10240042666365895,
+              "p95": 0.13777048423270538,
+              "maximum": 0.13813590366454562,
+              "end": 0.10827000667817788
+            }
+          },
+          "body_sha": "dc76cf954c62f05bb7f0e07a39949af1ecd0d9941e54a4c177ddb563fb438d40"
+        }
+      }
+    },
+    "216": {
+      "dls_rounds": 2,
+      "selected": "s1_G03",
+      "inputs": {
+        "info.json": "38b5c6784d2ac499977b23e83f84170c43acd98caa7faa6130ef0c6f4c465540",
+        "216.json": "4c5087d1328b67a7bda6c96a21f8a27adb0e2babfacd228e08606207a0ee526c",
+        "episode_000216.parquet": "ea6adc1b7047d23c64520da63226733b3fd23a8a2ef1ae6038331b10b20e26bb"
+      },
+      "attempts": {
+        "s0_G00": {
+          "steps": 1356,
+          "initial_sha": "67636889d5c1183373a89fbbd7439cdc3349e8f00e6298de59fdfe5970b81e33",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "25bf0ed06cc0f7c847caf08b2eda0ef6017304925b0eb955bf759b4da7305b84",
+          "motor_sha": "c8be4c6953c5aded452cafe0bbefd9a1804d40abb913b4e3a51af2a14b0106af",
+          "trace_sha": "1b4050b7653fde04bc5150ea2c78874d1da5ed35355bd7a3bf4b34aa2a91f6f2",
+          "force_sha": "bedeaeab1c45004dcbf8f743200103eb661546e7a50c687887b8d2bf5692cd06",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 0.9968263316450253,
+            "body_speed_p95": 0.9977509608241769,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.002783688656653072,
+            "grip_peak": 13.002587398239301,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.06502787908003675,
+            "peak_linear_last_300ms": 0.14411230993992896,
+            "peak_angular_last_300ms": 3.9955624438371347,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0008892209829663988
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03810261943289194,
+              "p95": 0.05338484485910599,
+              "maximum": 0.05411714300347733,
+              "end": 0.049708288379774236
+            },
+            "wrist_rad": {
+              "rms": 0.1695406299709095,
+              "p95": 0.2315014221411012,
+              "maximum": 0.2370069369950256,
+              "end": 0.19635899629638814
+            },
+            "root_xy_m": {
+              "rms": 0.013475992733364117,
+              "p95": 0.021722298433168905,
+              "maximum": 0.0221897991810046,
+              "end": 0.009698049753682615
+            },
+            "body_rad": {
+              "rms": 0.10456899582531959,
+              "p95": 0.1383490666514185,
+              "maximum": 0.1397095633673109,
+              "end": 0.12393896687052615
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_G01": {
+          "steps": 1356,
+          "initial_sha": "c4d6e6735b4e36ad32cc981e09794a141473418dc7a6f6971a7bee245824f81c",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "a04d1859bdd1ad5367d0d4bf47bd7015c43c16c6281316be20b44bd6141a3039",
+          "motor_sha": "59f76ca767e03af426bdc385451db48ddeffea1a38e21fbc67b851388f8eb4b0",
+          "trace_sha": "0878c5d496aa0938624369c2d673de07a344885bbd75ce435a63c3150c04ba09",
+          "force_sha": "dd11d9c06c7b671afeadfcc89668397e749bac9fdc9a73482dc858ecafc593e1",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 0.9942824975359499,
+            "body_speed_p95": 0.991779839353901,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.0027840566150460783,
+            "grip_peak": 13.348148993548838,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.08690933799315233,
+            "peak_linear_last_300ms": 0.14269833138397128,
+            "peak_angular_last_300ms": 3.948614166198059,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0030025267140578737
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.038164963213289084,
+              "p95": 0.0534534489403033,
+              "maximum": 0.05431485369802816,
+              "end": 0.04988597211480413
+            },
+            "wrist_rad": {
+              "rms": 0.1697750399398131,
+              "p95": 0.23215697754071155,
+              "maximum": 0.23786301733103427,
+              "end": 0.1971305762532005
+            },
+            "root_xy_m": {
+              "rms": 0.013486515601444163,
+              "p95": 0.021708523704191907,
+              "maximum": 0.0221897991810046,
+              "end": 0.009773602590979752
+            },
+            "body_rad": {
+              "rms": 0.10457555023825488,
+              "p95": 0.13833276012545723,
+              "maximum": 0.13968245717349878,
+              "end": 0.12393486797478268
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_G02": {
+          "steps": 1356,
+          "initial_sha": "8dc1f2de632adbff0e189faf234298c8c877191fe9f61c442622ed7ff6282198",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "2b8e6db010c36dc22ee9f8141b6e424f4bb08f1c1248ffb4f16dad8783999d2b",
+          "motor_sha": "99c4a063272cd585096902a7c099476a0d0d4d5873614e243faa6402993fc934",
+          "trace_sha": "585b11fe380fa3344310642ee12b5f822dad027ee23e81d8ef4e5c83ca27cec2",
+          "force_sha": "b4ff1350913f8d37177ef4e410d91891363ef0dd346a010e168fa4c10f74919f",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 0.9930082024586804,
+            "body_speed_p95": 0.9891856172685043,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.002782473198474126,
+            "grip_peak": 13.278103629359755,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.0159317383141264,
+            "peak_linear_last_300ms": 0.07784513966147624,
+            "peak_angular_last_300ms": 1.886418825089042,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0007943805275226756
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03808224166279856,
+              "p95": 0.0533595993428401,
+              "maximum": 0.054336960845311394,
+              "end": 0.049607188703236216
+            },
+            "wrist_rad": {
+              "rms": 0.1695315386000875,
+              "p95": 0.23145310938643232,
+              "maximum": 0.23691274934087905,
+              "end": 0.1956055750622908
+            },
+            "root_xy_m": {
+              "rms": 0.01334939146308532,
+              "p95": 0.021655280766684493,
+              "maximum": 0.0221897991810046,
+              "end": 0.008728978956405772
+            },
+            "body_rad": {
+              "rms": 0.10455542004705892,
+              "p95": 0.1383372828320238,
+              "maximum": 0.13972558677781757,
+              "end": 0.1240083036491611
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_G03": {
+          "steps": 1356,
+          "initial_sha": "030ff56c7332e21b4962b7a36163f0c143ef3cb37da5d831efdd41e714d77986",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "18e0ca1b341a1b1045664d53dc27c6a0d52da4c24ed1ecafde0e1d4ae908bb40",
+          "motor_sha": "f39ed7f83e8321a12a70aa3dd940f9f01dc5d3f3bd58295a3e59096fd256c0c9",
+          "trace_sha": "217cfcc72747124b1c2ef0021bfd72ccfa4419ddc1056a7fd207f2b72f12f11e",
+          "force_sha": "f07bb29edf57e1a77c42de74930a3dd0c3a6b3a3dc349515304ec92db16e0991",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 1.0004196928086118,
+            "body_speed_p95": 0.9983030989562245,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.002783688656653072,
+            "grip_peak": 12.90758983878073,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.08538905527789546,
+            "peak_linear_last_300ms": 0.11619396962341795,
+            "peak_angular_last_300ms": 3.2530962907843226,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0029882593159470394
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.038126292265286216,
+              "p95": 0.0534312098606212,
+              "maximum": 0.05417341242099138,
+              "end": 0.04977852913045108
+            },
+            "wrist_rad": {
+              "rms": 0.16964077860319016,
+              "p95": 0.23148457193540448,
+              "maximum": 0.23696235055110493,
+              "end": 0.19706358288791118
+            },
+            "root_xy_m": {
+              "rms": 0.013500617141776038,
+              "p95": 0.02175622135466286,
+              "maximum": 0.0221897991810046,
+              "end": 0.009841105892979466
+            },
+            "body_rad": {
+              "rms": 0.10457075133636518,
+              "p95": 0.13833285210281834,
+              "maximum": 0.13972422839744908,
+              "end": 0.12394565714145483
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_G04": {
+          "steps": 1356,
+          "initial_sha": "ddc13433eb8cb14c02a137657013fb0954a0c48938578ea00a55d84b750fe3c3",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "1e6eb2db331b80eaa29e1eb3bba4df97a6f6b52aa0e4ffe5dd61eadba7459826",
+          "motor_sha": "1cd9e46c404d08ebfa7ceecc39acb586b0802ba9771c880ea24eed9fabbc2593",
+          "trace_sha": "71f990ae001243467974d16d234a53524fc77bc848b8badd685e311929936447",
+          "force_sha": "dc58d215dc6612317842354c190d7c113f9826d94f3f3c01c6db50ea24ab6647",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 0.9918857435689374,
+            "body_speed_p95": 0.9773066364617962,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.0027825964359893896,
+            "grip_peak": 13.879638056934638,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.037835869208958456,
+            "peak_linear_last_300ms": 0.13419798592338492,
+            "peak_angular_last_300ms": 3.800608954829546,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.003010051240633027
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03833842276793091,
+              "p95": 0.053914280604631014,
+              "maximum": 0.0542115923808592,
+              "end": 0.05001504340152442
+            },
+            "wrist_rad": {
+              "rms": 0.1703313185663578,
+              "p95": 0.23353595394288246,
+              "maximum": 0.23889009362239308,
+              "end": 0.19634273285683326
+            },
+            "root_xy_m": {
+              "rms": 0.013791857719708771,
+              "p95": 0.022111049387050268,
+              "maximum": 0.022419116183588175,
+              "end": 0.009927187575317574
+            },
+            "body_rad": {
+              "rms": 0.10461078962782,
+              "p95": 0.13836331062156257,
+              "maximum": 0.13961158386705871,
+              "end": 0.12394340866045236
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_G05": {
+          "steps": 1356,
+          "initial_sha": "9b0cd19f2c642310591555fa0fbafbde456b122a48b918e461ae04eddbd85e75",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "74bea298e60ee922cb6666ece105c579403073701df5f2dc9c2da1240fafc50e",
+          "motor_sha": "7473f92cdbddf1579cdb0be671b9b1610049c40dd99b17aa830a5a88b27f9c1a",
+          "trace_sha": "c93d6d8aa8e9d4c1d5a28bd7a9628ff54d578293d0f703d16af991891be6a865",
+          "force_sha": "7295361251d70fed4930683c179e9a1ad55e75527409fb07343ddcee3c28d4f0",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 0.9930082024586804,
+            "body_speed_p95": 0.9999609987540979,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.002782473198474126,
+            "grip_peak": 13.225422788784762,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.09097932034948428,
+            "peak_linear_last_300ms": 0.1564708773083569,
+            "peak_angular_last_300ms": 4.346072463091788,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0030246146983757827
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03808158188176169,
+              "p95": 0.0533595993428401,
+              "maximum": 0.05433169230706022,
+              "end": 0.04963335491801225
+            },
+            "wrist_rad": {
+              "rms": 0.1696389722387765,
+              "p95": 0.23156878719697038,
+              "maximum": 0.23702800231990032,
+              "end": 0.19634991820450215
+            },
+            "root_xy_m": {
+              "rms": 0.013356408371126855,
+              "p95": 0.021655280766684493,
+              "maximum": 0.0221897991810046,
+              "end": 0.008856057448916665
+            },
+            "body_rad": {
+              "rms": 0.10455674052568792,
+              "p95": 0.13831988772552317,
+              "maximum": 0.13973990460168162,
+              "end": 0.12402972315233615
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_G06": {
+          "steps": 1356,
+          "initial_sha": "41e07f8f17929dbca62a533f608f553e558d2505e1e634348ac08f4e86e24788",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "8a7a45070d37713fb8cd3461da47b92892f823d562a99450aa5e9c0643ba0304",
+          "motor_sha": "b171155b3396283ac9cf970318121b0b5a5ebb5ffc08833748fa3db97a63e1f4",
+          "trace_sha": "6c62cc0d4f492a12b88b89fc7751a05cdc6bd39e4b2761f0e4f668f4666ca32f",
+          "force_sha": "410aebfe04de19354ced387f5a36de63a90ed9732e1b41d6067cfad509e55340",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 0.9918857435689374,
+            "body_speed_p95": 0.9773066364617962,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.002780083117186624,
+            "grip_peak": 14.17078841536201,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.0667568231582911,
+            "peak_linear_last_300ms": 0.10422567568858682,
+            "peak_angular_last_300ms": 2.9856816043484384,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0030625294701015493
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.038330337359034475,
+              "p95": 0.05392367890882486,
+              "maximum": 0.054236048248586334,
+              "end": 0.04996125902629699
+            },
+            "wrist_rad": {
+              "rms": 0.17061676200161793,
+              "p95": 0.2339472406921664,
+              "maximum": 0.23932792227174024,
+              "end": 0.1967250334135721
+            },
+            "root_xy_m": {
+              "rms": 0.01379212053820484,
+              "p95": 0.022131652154400598,
+              "maximum": 0.022443177831926186,
+              "end": 0.009754740234300854
+            },
+            "body_rad": {
+              "rms": 0.10461775349570193,
+              "p95": 0.1384073678589549,
+              "maximum": 0.13962259146426653,
+              "end": 0.12398971269690241
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_G07": {
+          "steps": 1356,
+          "initial_sha": "bee12adc18ad738eb18d665d6aa109e3cdd298f7805a60ff7f40aa6b939ef380",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "730770cbdf852a826e9513008eb89430ae7d7f9d11632d3c853505b588d1cec3",
+          "motor_sha": "bb5486cf0e9b402ad71cc7f4364e8b4dcfbc35d7389b75f41c8416c4c48d4450",
+          "trace_sha": "7423f81846fef999c87e01c3fa39739d2a33fc1c80dc2f6643175382cbfed9cb",
+          "force_sha": "3b16e594453b74ea0ad05171d2eaf08f1e933825f4abd1d076861c70994d89f0",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 1.0044880590796488,
+            "body_speed_p95": 1.000324203267496,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.002783688656653072,
+            "grip_peak": 13.02760054920126,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.040172464779912605,
+            "peak_linear_last_300ms": 0.0930062390935898,
+            "peak_angular_last_300ms": 2.4047317265758212,
+            "opposition_last_1s": 2,
+            "min_final_2s_m": -0.00016247977168515337
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03812567517770004,
+              "p95": 0.053433473413581484,
+              "maximum": 0.054178695820617524,
+              "end": 0.04969939375453863
+            },
+            "wrist_rad": {
+              "rms": 0.16970965768833327,
+              "p95": 0.2322961449763236,
+              "maximum": 0.23805108022771576,
+              "end": 0.1960311091433652
+            },
+            "root_xy_m": {
+              "rms": 0.013496967319920661,
+              "p95": 0.021717824130407175,
+              "maximum": 0.0221897991810046,
+              "end": 0.009712115224550328
+            },
+            "body_rad": {
+              "rms": 0.10457654950126673,
+              "p95": 0.1383442919961944,
+              "maximum": 0.13969951552197704,
+              "end": 0.12392385562695363
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_G08": {
+          "steps": 1356,
+          "initial_sha": "a97cce99951a3c2548399fb1fba8971c38908eb356b8ebd79d681b1b30e77c56",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "e1e1becbd0da62cecae592385a2e4d98e3d58bce848f80fe3e8ac022a6726ca4",
+          "motor_sha": "e807bf28a752ab25db4481bdb44ebb010d3cdc542014e823db723f9d4e1ecdf8",
+          "trace_sha": "0131062ba53e97d8fcd7e63cbd6a79c7960b21cf23069eb40058577538da96b4",
+          "force_sha": "038c98d90b62c116da7f7b7edaaaeb2b9e8c756fa4692c126674dd6e100a1ae0",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 0.9930082024586804,
+            "body_speed_p95": 1.0000204940471293,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.0027791333013880387,
+            "grip_peak": 13.343147686587741,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.0424916453777155,
+            "peak_linear_last_300ms": 0.09208029047322197,
+            "peak_angular_last_300ms": 2.317900917663385,
+            "opposition_last_1s": 8,
+            "min_final_2s_m": -0.001639208469240483
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03806636837972064,
+              "p95": 0.0533595993428401,
+              "maximum": 0.0542015543551145,
+              "end": 0.04949593497247148
+            },
+            "wrist_rad": {
+              "rms": 0.16945907125048706,
+              "p95": 0.23160679066900847,
+              "maximum": 0.23713118434304892,
+              "end": 0.19504381170952323
+            },
+            "root_xy_m": {
+              "rms": 0.013345736391466136,
+              "p95": 0.021655280766684493,
+              "maximum": 0.0221897991810046,
+              "end": 0.008631635278784149
+            },
+            "body_rad": {
+              "rms": 0.10455653987748424,
+              "p95": 0.13833575295536796,
+              "maximum": 0.1397319484491025,
+              "end": 0.12402844422234198
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_G09": {
+          "steps": 1356,
+          "initial_sha": "983b24c906e5c461e0760fba879341e0de7e242f9f07fda380b5822d715ea667",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "438a965bc33109d5be8e1dbdaa76e3a9840db0836b07b738f759a677ba9238f7",
+          "motor_sha": "44d4a296460a5422202683c7b828a3802d86d67ebd933372ec2f4e0ad33c2454",
+          "trace_sha": "df7722cf5c4e2bbf7f51aae2ce7f6ead608a6744d626732cad432df9b47df56a",
+          "force_sha": "fa1276480e2643758f0155cd73f126a2224be63087312f9709dbc5b5b6e090a2",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 0.9930082024586804,
+            "body_speed_p95": 0.9773066364617962,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.002783688656653072,
+            "grip_peak": 15.22030420172764,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.03445093627135062,
+            "peak_linear_last_300ms": 0.12258248659095221,
+            "peak_angular_last_300ms": 3.475092717722646,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0030024492499052258
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03831330117224384,
+              "p95": 0.053872609910332186,
+              "maximum": 0.054118792893283585,
+              "end": 0.05001062605055751
+            },
+            "wrist_rad": {
+              "rms": 0.17014485925325956,
+              "p95": 0.23319694467397228,
+              "maximum": 0.2386336216012871,
+              "end": 0.19590886790880044
+            },
+            "root_xy_m": {
+              "rms": 0.013768808759348454,
+              "p95": 0.022080444318378516,
+              "maximum": 0.022371799597698125,
+              "end": 0.010022223148575373
+            },
+            "body_rad": {
+              "rms": 0.1046003766788842,
+              "p95": 0.13835820295838983,
+              "maximum": 0.13959853733314462,
+              "end": 0.1239159565238729
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s0_fixed": {
+          "steps": 1356,
+          "initial_sha": "49410397ffab89e4d9c794d07895753ffc3c9ea99778003d259ddc2b2c62041d",
+          "token_sha": "faffc9ffbaf1e221515017103d5c1e748e03d3f980ac616aa2b47e1beb9873d8",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "f84a3720f10fa50fb2e5cfcff1b227170c044844a8ef91defba48ddac41a3c4f",
+          "motor_sha": "a5ea2c07e88d84f9ea6977e09efb9cacb8ef6b1973ed3b9f9d3412b2cd7f9715",
+          "trace_sha": "dc0d30715ad2b35d775865f99ff043799cc8f59205d8e4bfd1b6542e27e3ca44",
+          "force_sha": "1c83f0a428e6a9128ed3ce9013c0c864039c4752d984f51f1c1957fc49cd3061",
+          "other_force_sha": "59b735229c89ddaf8244db9f79b7be53d5cee0fbc24358cb253234068942851d",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21167752965103684,
+            "wrist_accel_p95": 0.9930082024586804,
+            "body_speed_p95": 0.989493262265306,
+            "body_speed_peak": 1.5072698682591508,
+            "foot_slip_p95": 0.0027893476348462964,
+            "grip_peak": 13.143403607020812,
+            "external_peak": 0.0,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.011222123555092962,
+            "peak_linear_last_300ms": 0.07190546406857459,
+            "peak_angular_last_300ms": 1.773721393343626,
+            "opposition_last_1s": 0,
+            "min_final_2s_m": -0.0011710828628860304
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03833480784407283,
+              "p95": 0.053872075711289096,
+              "maximum": 0.054473229317244444,
+              "end": 0.05008814689039801
+            },
+            "wrist_rad": {
+              "rms": 0.17010132407089987,
+              "p95": 0.232407751720557,
+              "maximum": 0.23797395193245302,
+              "end": 0.1965895469360429
+            },
+            "root_xy_m": {
+              "rms": 0.013674476152439444,
+              "p95": 0.02192427398729656,
+              "maximum": 0.022198355295824326,
+              "end": 0.010365945079609013
+            },
+            "body_rad": {
+              "rms": 0.10459435604683563,
+              "p95": 0.1383676319860567,
+              "maximum": 0.13964546487981774,
+              "end": 0.12386474881479566
+            }
+          },
+          "body_sha": "cdf785c69557fc4fdc9ff0efee187564885456893bdf6a0c961c6d47f3901389"
+        },
+        "s1_G00": {
+          "steps": 1356,
+          "initial_sha": "0be1fd738d0c9dc9f558129e1e2f65c1d0a60911be39914a851e774ac75d9a89",
+          "token_sha": "98d36952dcee24b996f43d23b66eda963d8a31adadb8ce1ea122f6e0051bb455",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "3d083c5fd1a66839da172dc0adcf867197f95acb19aff2e5d56b75ffbb5704c0",
+          "motor_sha": "bb75092fd283369051e168b64b0f229c42ab4612c77d0834b857813cebd415b5",
+          "trace_sha": "bf8a3523a47dab1a3b36ef825fd4d7477fb52a4f9c0c93727a9f650830189210",
+          "force_sha": "1d691f5f4b64ee4f998320206b0df0b8c7e93873e9bcc8f77b951916685da8d5",
+          "other_force_sha": "b72309cbfa9d6d758f228b674ff9c7a7aa3298228a811751aaa39f1af9e057b0",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.2156351880727356,
+            "wrist_accel_p95": 0.9872876986072827,
+            "body_speed_p95": 0.9824334701854035,
+            "body_speed_peak": 1.415316699674779,
+            "foot_slip_p95": 0.002835718453387503,
+            "grip_peak": 19.02631284974125,
+            "external_peak": 5.168043117851301,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.008872763747051957,
+            "peak_linear_last_300ms": 0.00847208744518288,
+            "peak_angular_last_300ms": 0.14521067761707773,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.04771364651115695
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03986205588703416,
+              "p95": 0.056574363461572096,
+              "maximum": 0.05697498092930123,
+              "end": 0.04656224622771943
+            },
+            "wrist_rad": {
+              "rms": 0.14007733426430652,
+              "p95": 0.19292234718183382,
+              "maximum": 0.2017611771410563,
+              "end": 0.14579594069179083
+            },
+            "root_xy_m": {
+              "rms": 0.015126194712850531,
+              "p95": 0.023031337234894166,
+              "maximum": 0.023731147619938227,
+              "end": 0.013852017723988707
+            },
+            "body_rad": {
+              "rms": 0.10587907670943,
+              "p95": 0.14249197568187322,
+              "maximum": 0.14284048934781526,
+              "end": 0.11684688891775985
+            }
+          },
+          "body_sha": "aa2561b65ebfff78557ab37bad454655be96a307ab4be9f624f47eb355673274"
+        },
+        "s1_G01": {
+          "steps": 1356,
+          "initial_sha": "c4d6e6735b4e36ad32cc981e09794a141473418dc7a6f6971a7bee245824f81c",
+          "token_sha": "98d36952dcee24b996f43d23b66eda963d8a31adadb8ce1ea122f6e0051bb455",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "2438e9019e0901288ffa489c909031b939b699b6868cbc24c335d01d4b0314d3",
+          "motor_sha": "9f6f52947671dec7ce2e314d1e1878a8aee7d193474fb0cf792c84ed1bf52182",
+          "trace_sha": "2ff6dbeabaebba604392020b6918c6ac0379d86f752e92eefa2bae2cc2ef1517",
+          "force_sha": "07779492709eef15b01c93720b28b44647807083c43c660767da1ccaaafca0e3",
+          "other_force_sha": "54c0a5972d0fe60f1e62a2d21d7cfddc9f9500d0eaf80a611ec4970e9d06802c",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21357862725372903,
+            "wrist_accel_p95": 0.9900104645310853,
+            "body_speed_p95": 0.9815808961422375,
+            "body_speed_peak": 1.415316699674779,
+            "foot_slip_p95": 0.002815674109336616,
+            "grip_peak": 18.912236085600487,
+            "external_peak": 5.679488023904174,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.014411340775781458,
+            "peak_linear_last_300ms": 0.016448768591498228,
+            "peak_angular_last_300ms": 0.42402128354200425,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.03501344429472342
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03737730928477347,
+              "p95": 0.053190861999709724,
+              "maximum": 0.05365426877859135,
+              "end": 0.04471383432483416
+            },
+            "wrist_rad": {
+              "rms": 0.14212728410902448,
+              "p95": 0.19082767443089113,
+              "maximum": 0.20040730130137627,
+              "end": 0.1455571422488782
+            },
+            "root_xy_m": {
+              "rms": 0.014495179653787806,
+              "p95": 0.022215794732146726,
+              "maximum": 0.023277957228751225,
+              "end": 0.010806368844669286
+            },
+            "body_rad": {
+              "rms": 0.10628490899077811,
+              "p95": 0.14287224251297748,
+              "maximum": 0.14324272424767776,
+              "end": 0.11722019060860411
+            }
+          },
+          "body_sha": "aa2561b65ebfff78557ab37bad454655be96a307ab4be9f624f47eb355673274"
+        },
+        "s1_G02": {
+          "steps": 1356,
+          "initial_sha": "c611c04678de95db7a36b688161b7a9dd223e9068de095c2628365e342aac003",
+          "token_sha": "98d36952dcee24b996f43d23b66eda963d8a31adadb8ce1ea122f6e0051bb455",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "1d59ed61d21d44578737f0de0c17ccfe2fad8b84c72ffcc0d3c83b7924db2c4c",
+          "motor_sha": "7cd92e238080a3245a17630923332d16da0cb1833cb5d4b6652154afdea46000",
+          "trace_sha": "9a8d5975e24ac4fb4faa8bb9c1cec41cdc70afbf38952db54ae8f0d7b94119e0",
+          "force_sha": "fd5a7c2b2d81ba38a82fdda5986c7e0a19d4e73fccd5c7bb5586975365477320",
+          "other_force_sha": "b5346900a45fa3712017d541c698e4c36cd2deca60e4e4cec342e223621903f2",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21431803818584497,
+            "wrist_accel_p95": 0.9875579381995389,
+            "body_speed_p95": 0.9824334701854035,
+            "body_speed_peak": 1.415316699674779,
+            "foot_slip_p95": 0.00283095184577535,
+            "grip_peak": 18.485631311121306,
+            "external_peak": 5.463719794536043,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.017056932558468876,
+            "peak_linear_last_300ms": 0.00824420587806131,
+            "peak_angular_last_300ms": 0.12505457821037352,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.04002873406204854
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03957741554220632,
+              "p95": 0.05589749705259629,
+              "maximum": 0.056320354593600956,
+              "end": 0.04665864225536736
+            },
+            "wrist_rad": {
+              "rms": 0.14026649428767118,
+              "p95": 0.1906124491373844,
+              "maximum": 0.20068135139781978,
+              "end": 0.1452835098270063
+            },
+            "root_xy_m": {
+              "rms": 0.014662727241705552,
+              "p95": 0.022537928572869372,
+              "maximum": 0.023588833213655437,
+              "end": 0.012353379451141303
+            },
+            "body_rad": {
+              "rms": 0.10585776086185891,
+              "p95": 0.14257565914358095,
+              "maximum": 0.14292500077962186,
+              "end": 0.11691586916268609
+            }
+          },
+          "body_sha": "aa2561b65ebfff78557ab37bad454655be96a307ab4be9f624f47eb355673274"
+        },
+        "s1_G03": {
+          "steps": 1356,
+          "initial_sha": "6c5b8ff559c9cbada48c680ab5d2272cd1960246999df38b77108d3f0cd11f30",
+          "token_sha": "98d36952dcee24b996f43d23b66eda963d8a31adadb8ce1ea122f6e0051bb455",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "ea48c94cc79aaa06a784f35917252e693c641a098b3b797d7efe9ee66b485ac3",
+          "motor_sha": "c92aadae1e8e61265c0af7f268a1a70e93c6c5c084567ba79ea046343b46bbaf",
+          "trace_sha": "533458f8e7a6e275106e58fd0fe8759a4792554e57c241c32c3414aca2d3a7a4",
+          "force_sha": "ba2be40ceb2ad4bd9488c26b7be8f79b149d4a8b785337a5ddc94a69214e7910",
+          "other_force_sha": "785d4bdad445c726a6d0e8ec4ff00ea40a4cec6d771173a6b012dd9e492aec90",
+          "physical": true,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.21612856122271662,
+            "wrist_accel_p95": 0.9879164168772705,
+            "body_speed_p95": 0.9824334701854035,
+            "body_speed_peak": 1.415316699674779,
+            "foot_slip_p95": 0.002835718453387503,
+            "grip_peak": 19.280522376315268,
+            "external_peak": 4.927167863155738,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": true,
+          "settle": {
+            "slip_last_s_m": 0.007076645162797857,
+            "peak_linear_last_300ms": 0.008311887646654092,
+            "peak_angular_last_300ms": 0.16332867042392113,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.05735574053506298
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.03995063520983836,
+              "p95": 0.05674542351969136,
+              "maximum": 0.05711265022926072,
+              "end": 0.04662917834454566
+            },
+            "wrist_rad": {
+              "rms": 0.14025152273543104,
+              "p95": 0.19331309542799707,
+              "maximum": 0.2022835269955382,
+              "end": 0.14622568927202537
+            },
+            "root_xy_m": {
+              "rms": 0.015196882107489477,
+              "p95": 0.02314635410481308,
+              "maximum": 0.023788465529463405,
+              "end": 0.01396919407187298
+            },
+            "body_rad": {
+              "rms": 0.1058672614510418,
+              "p95": 0.14245545266422455,
+              "maximum": 0.14280124678110848,
+              "end": 0.1168473511028443
+            }
+          },
+          "body_sha": "aa2561b65ebfff78557ab37bad454655be96a307ab4be9f624f47eb355673274"
+        },
+        "s1_fixed": {
+          "steps": 1356,
+          "initial_sha": "49410397ffab89e4d9c794d07895753ffc3c9ea99778003d259ddc2b2c62041d",
+          "token_sha": "98d36952dcee24b996f43d23b66eda963d8a31adadb8ce1ea122f6e0051bb455",
+          "hand_sha": "66023a0bd55117c6266fef0abb62cdc8168507901381ffca5c8f0050d014707c",
+          "integration_sha": "c6b6136f0095d6ddb64f66b4635a0fbf4f954d0408f40717a3b0806aa47e7b5b",
+          "motor_sha": "843e67f806cb936c374625f85564dd3a5ae419a90415e68656f79fc7df0bc544",
+          "trace_sha": "cab6a4937db237310bfe50d2fe1c5fad430d3f5dea746964da4532180d32dc18",
+          "force_sha": "e86e2e12e0eb531fc54133e796e13c6969297b39f0752da6d2cd2bf955d2f3d6",
+          "other_force_sha": "1106260fdeb756e8e5d23921dee948f6877d6ca9fc0772a67e8760e46c85bc80",
+          "physical": false,
+          "quality": true,
+          "flags": [],
+          "metrics": {
+            "wrist_speed_peak": 0.2142318693889578,
+            "wrist_accel_p95": 0.9871517102082462,
+            "body_speed_p95": 0.9824334701854035,
+            "body_speed_peak": 1.415316699674779,
+            "foot_slip_p95": 0.00283095184577535,
+            "grip_peak": 18.54151031644241,
+            "external_peak": 5.463719794536043,
+            "self_peak": 0.0,
+            "self_finger_peak": 0.0
+          },
+          "accepted": false,
+          "settle": {
+            "slip_last_s_m": 0.01116748909137079,
+            "peak_linear_last_300ms": 0.01301329677312276,
+            "peak_angular_last_300ms": 0.12911435993058995,
+            "opposition_last_1s": 50,
+            "min_final_2s_m": 0.04244289612396135
+          },
+          "tracking": {
+            "coverage": 1.0,
+            "wrist_m": {
+              "rms": 0.039575253576548806,
+              "p95": 0.05589749705259629,
+              "maximum": 0.056320354593600956,
+              "end": 0.04664230079238694
+            },
+            "wrist_rad": {
+              "rms": 0.14020009140043288,
+              "p95": 0.1906124491373844,
+              "maximum": 0.20068135139781978,
+              "end": 0.14531535529791306
+            },
+            "root_xy_m": {
+              "rms": 0.014666207312492748,
+              "p95": 0.022537928572869372,
+              "maximum": 0.023588833213655437,
+              "end": 0.012436995935838042
+            },
+            "body_rad": {
+              "rms": 0.10586083264913543,
+              "p95": 0.14257565914358095,
+              "maximum": 0.14292500077962186,
+              "end": 0.11691315307883399
+            }
+          },
+          "body_sha": "aa2561b65ebfff78557ab37bad454655be96a307ab4be9f624f47eb355673274"
+        }
+      }
+    }
+  }
+}

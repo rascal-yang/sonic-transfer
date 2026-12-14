@@ -1,0 +1,4 @@
+assets/
+staging/
+*.log
+tests/*.log

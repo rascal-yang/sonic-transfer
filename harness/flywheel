@@ -1,0 +1,466 @@
+#!/usr/bin/env python3
+"""One path from selected episode IDs to a verified, duplicate-aware v2.2 index."""
+
+from pathlib import Path
+import fcntl
+import argparse, hashlib, json, os, re, subprocess, sys, tempfile
+
+here = Path(__file__).resolve().parent
+workspace = here.parents[1]
+exports = workspace / "exports"
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def insist(condition, reason):
+    if not condition:
+        raise RuntimeError(reason)
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def index():
+    # Serialize catalog publication and training selection across independent runs.
+    with Path(__file__).open("rb") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        refresh()
+
+
+def refresh():
+    # Separate files and independent deduplication. Proxy results never reserve a training key.
+    build_index("review")
+    build_index("train")
+    subprocess.run([str(here / "go"), "tools/training.py"], check=True)
+    subprocess.run([str(here / "go"), "tools/choose_variants.py", "--during-refresh"], check=True)
+    precision()
+
+
+def precision():
+    for script in ("tools/precision.py", "tools/contact_quality.py", "tools/strict_index.py"):
+        subprocess.run([str(here / "go"), script], check=True)
+
+
+def build_index(split):
+    proxy = split == "review"
+    prefix = "review_v22_" if proxy else "flywheel_v22_"
+    prior = exports / "sonic_transfer_v22_20261213_1651/index.json"
+    seen = (
+        {r["sha"]: str(prior) for r in load(prior) if r["split"] == "train"}
+        if prior.exists() and not proxy
+        else {}
+    )
+    rows = []
+    for folder in sorted(exports.glob(prefix + "*")):
+        if proxy:
+            insist(
+                load(folder / "review_only.json")["training_allowed"] is False
+                and not (folder / "train").exists(),
+                "proxy isolation",
+            )
+        else:
+            insist(not (folder / "review_only.json").exists(), "review package in train")
+        proof = load(folder / "verification.json")
+        insist(
+            {"index.json", "native_reader.json", "evidence.json"} <= proof["files"].keys(),
+            "missing export hashes",
+        )
+        for rel, digest in proof["files"].items():
+            insist(sha(folder / rel) == digest, f"published file drift {folder / rel}")
+        items = load(folder / "index.json")
+        native = load(folder / "native_reader.json")
+        audit = load(Path(proof["experiment"]) / "execution_audit.json")
+        insist(
+            audit["passed"] and Path(audit["published"]) == folder,
+            "missing independent audit",
+        )
+        results = [
+            json.loads(line)
+            for line in (Path(proof["experiment"]) / "results.jsonl").read_text().splitlines()
+        ]
+        insist(
+            results == proof["results"] and len(items) == len(results) == len(native),
+            "coverage",
+        )
+        evidence = {v["path"]: v for v in load(folder / "evidence.json")}
+        for item, check in zip(items, results):
+            key = item["sha"]
+            ev = evidence[item["path"]]
+            insist(
+                sha(Path(ev["profile"]["raw"])) == key == ev["profile"]["raw_sha"],
+                "source drift",
+            )
+            insist(
+                bool(ev["profile"].get("proxy")) == proxy
+                and bool(item.get("proxy")) == proxy
+                and ev["matched"]
+                and all(ev["matched"].values()),
+                "unsupported source",
+            )
+            insist(
+                item["split"] == split
+                and (folder / item["dataset"]).resolve().is_relative_to((folder / split).resolve())
+                and check["match"]
+                and check["accepted"]
+                and check["steps"] == 4 * item["frames"],
+                "not admitted",
+            )
+            triplet = {k: item[k] for k in ["dataset", "episode", "frames"]}
+            insist(
+                triplet in native and all(check[k] == v for k, v in triplet.items()),
+                "native read",
+            )
+            review = {"deformation": ev["deformation"]}
+            if proxy:
+                path = Path(item["path"])
+                replay = load(path / "replay.json")
+                insist(
+                    replay["certified"]
+                    and replay["accepted"]
+                    and replay["exact"]
+                    and replay["integration_sha"] == check["integration"]
+                    and replay["deformation"] == review["deformation"],
+                    "review certificate",
+                )
+                review["training_allowed"] = False
+                parquet = (
+                    folder
+                    / item["dataset"]
+                    / f"data/chunk-000/episode_{item['episode']:06}.parquet"
+                )
+                if item["task"] == "redcan":
+                    proof_can = replay["redcan"]
+                    insist(
+                        item["source_lane"] == "openhlm"
+                        and replay["matched"]["redcan"]
+                        and not proof_can["warnings"]
+                        and proof_can == load(path / "result.json")["redcan"],
+                        "can transfer evidence",
+                    )
+                    review["redcan"] = proof_can
+                    out = subprocess.check_output(
+                        [str(here / "go"), "tools/review_openhlm.py", item["path"], str(parquet)],
+                        text=True,
+                    )
+                    geometry = json.loads(out.strip().splitlines()[-1])
+                    insist(
+                        geometry["integration"] == check["integration"]
+                        and geometry["training_allowed"] is False,
+                        "openhlm export mismatch",
+                    )
+                    review["geometry"] = geometry
+                else:
+                    report = subprocess.check_output(
+                        [str(here / "go"), "tools/review_carry.py", item["path"], str(parquet)],
+                        text=True,
+                    )
+                    carry = json.loads(report.strip().splitlines()[-1])
+                    insist(
+                        carry.pop("integration") == check["integration"]
+                        and carry["training_allowed"] is False,
+                        "proxy carry mismatch",
+                    )
+                    review["carry"] = carry
+                if item.get("source_lane") == "trash":
+                    out = subprocess.check_output(
+                        [str(here / "go"), "tools/review_bag.py", item["path"], str(parquet)],
+                        text=True,
+                    )
+                    bag = json.loads(out.strip().splitlines()[-1])
+                    insist(bag.pop("integration") == check["integration"], "bag replay mismatch")
+                    review["bag"] = bag
+            if item["task"] == "bottle":
+                out = subprocess.check_output(
+                    [str(here / "go"), "tools/review_hold.py", item["path"]], text=True
+                )
+                hold = json.loads(out.strip().splitlines()[-1])
+                insist(hold.pop("integration") == check["integration"], "hold trace mismatch")
+                review["hold"] = hold
+            rows.append(
+                dict(
+                    **item,
+                    review=review,
+                    root=str(folder),
+                    prior=seen.get(key),
+                    verification=proof["experiment"],
+                    integration=check["integration"],
+                )
+            )
+            seen.setdefault(key, str(folder / "index.json"))
+    result = dict(
+        new=[r for r in rows if not r["prior"]],
+        duplicates=[r for r in rows if r["prior"]],
+    )
+    out = here / ("review_catalog.json" if proxy else "catalog.json")
+    with tempfile.NamedTemporaryFile(mode="w", dir=here, delete=False) as f:
+        json.dump(result, f, indent=2, ensure_ascii=False)
+    os.replace(f.name, out)
+    print(out, "new", len(result["new"]), "duplicates", len(result["duplicates"]))
+
+
+def cohorts(ids):
+    # Runner checks the entire frozen cohort against one declared factor.
+    groups = {}
+    for item in ids:
+        if item.startswith("openhlm:"):
+            key = (
+                "openhlm",
+                item.endswith("-register"),
+                "-wrist" in item,
+                "-turn" in item,
+                "-route" in item,
+                "-pad" in item,
+                "-clear" in item,
+                "-out" in item,
+                "-edge" in item,
+                "-arc" in item,
+            )
+        elif item.startswith("dojo:R02-") and "-blend" in item:
+            key = ("basket",item.split("-")[-1])
+        elif item.startswith("dojo:R02-") and item.endswith("-transfer"):
+            key = ("basket", "transfer")
+        elif item.startswith("dojo:R02-") and item.endswith("-opening"):
+            key = ("basket", "opening")
+        elif item.startswith("dojo:R02-") and "-smooth" in item:
+            key = ("basket", "smooth", item.split("-")[-1], item.startswith("dojo:R02-9-"))
+        elif item.startswith("dojo:R02-"):
+            key = (
+                "basket",
+                item
+                if item.endswith(("-back", "-near", "-extend"))
+                else "bar"
+                if item.endswith("-bar")
+                else "direct",
+            )
+        elif item.startswith("dojo:I04-") and item.endswith("-guided"):
+            key = ("warehouse", "guided")
+        elif item.startswith("dojo:I04-") and "-fingers" in item:
+            key = ("warehouse", "fingers", item.rsplit("-", 1)[1])
+        elif item.startswith("dojo:I04-"):
+            key = (
+                "warehouse",
+                item.endswith("-transfer"),
+                item.endswith("-reset"),
+                item.endswith("-settle"),
+                item.endswith("-phase"),
+                item.endswith("-tip"),
+            )
+        elif item.startswith("dojo:H04-") and "-refine" in item:
+            key = ("washer", "refine", item.split("-")[-1])
+        elif item.startswith("dojo:H04-") and item.endswith("-h50"):
+            key = ("washer", "measured_fingers")
+        elif item.endswith(
+            ("-grip", "-spacing", "-clearance", "-center", "-lateral", "-remaining")
+        ):
+            key = ("placement", item)
+        elif item.startswith("dojo:O03-") and "-thumb" in item:
+            key = ("dojo_lift", "thumb", item)
+        elif item.startswith("dojo:O03-") and item.endswith("-opposed"):
+            key = ("dojo_lift", "opposed", item)
+        elif item.startswith("dojo:O03-") and "-surface-" in item:
+            key = ("dojo_lift", "surface", *item.split("-")[-3:])
+        elif item.startswith("dojo:O03-") and item.endswith("-surface"):
+            key = ("dojo_lift", "surface", item.split("-")[-2])
+        elif item.startswith("dojo:O03-") and ("-depth" in item or "-approach" in item):
+            key = ("dojo_lift", item.split("-")[-1])
+        elif item.startswith("dojo:O03-") and "-impact" in item:
+            key = ("dojo_lift", "impact")
+        elif item.startswith("dojo:O03-") and item.endswith("-gentle"):
+            key = ("dojo_lift", "gentle")
+        elif item.startswith("dojo:O03-") and "-soft" in item:
+            key = ("dojo_lift", "soft")
+        elif item.startswith("dojo:O03-") and "-clear" in item:
+            key = ("dojo_lift", "clearance")
+        elif item.startswith("dojo:O03-") and item.endswith("-transfer"):
+            key = ("dojo_lift", "transfer")
+        elif item.startswith(("dojo:H01-", "dojo:O03-")) and item.endswith("-h50"):
+            key = ("dojo_lift", "measured_fingers")
+        elif item.startswith("dojo:H01-") and "-relief" in item:
+            key = ("dojo_lift", "wrist_relief")
+        elif item.startswith("dojo:H01-") and "-avoid" in item:
+            key = ("dojo_lift", "table_clearance", item.split("-")[-1])
+        elif item.startswith("dojo:H01-") and "-fine" in item:
+            key = ("dojo_lift", "carton_fine")
+        elif item.startswith("dojo:H01-") and "-tilt" in item:
+            key = ("dojo_lift", "carton_tilt")
+        elif item.startswith("dojo:H01-") and "-arm" in item:
+            key = ("dojo_lift", "carton_arm")
+        elif item.startswith("dojo:H01-") and item.endswith("-support"):
+            key = ("dojo_lift", "carton_support")
+        elif item == "dojo:H01-3-reach3":
+            key = ("dojo_lift", "carton_reach")
+        elif item.startswith("dojo:H01-3-elbow"):
+            key = ("dojo_lift", "carton_elbow")
+        elif item.startswith("dojo:H01-") and item.endswith("-transfer"):
+            key = ("dojo_lift", "carton_transfer")
+        elif item.startswith("dojo:H01-") and "-yaw" in item:
+            key = ("dojo_lift", "carton_yaw")
+        elif item.startswith("dojo:H01-") and "-in" in item:
+            key = ("dojo_lift", "inward")
+        elif item.startswith("dojo:O03-") and "-thumb" in item:
+            key = ("dojo_lift", "squeeze")
+        elif item.endswith("-axial"):
+            key = ("dojo_lift", "axial")
+        elif item.startswith("dojo:O03-") and "-rise7-hold" in item:
+            key = ("dojo_lift", "rise_hold")
+        elif item.startswith("dojo:O03-") and "-hold" in item:
+            key = ("dojo_lift", "hold")
+        elif item.startswith("dojo:O03-") and "-rise" in item:
+            key = ("dojo_lift", "rise")
+        elif item.startswith("mp:can-"):
+            key = ("mp_can", *item.split("-")[2:])
+        elif item.startswith("bag:"):
+            key = ("bag", re.sub("[0-9]+$", "", item))
+        elif item.startswith("hiw:8-11-hip"):
+            key = ("hiw_hip",)
+        elif item.startswith("hiw:8-11-align"):
+            key = ("hiw_align",)
+        elif item.startswith("hiw:8-11-"):
+            key = ("stereo", re.sub("[0-9]+$", "", item.split("-")[2]))
+        elif item in {"sample:trash", "sample:hiw", "sample:trash_wbc"}:
+            key = ("proxy", item)
+        elif item.startswith("loco:heft-up"):
+            key = ("cycle", "lift_wrist")
+        elif item.startswith("loco:") and item.endswith("-stable"):
+            key = ("cycle", "stable", item == "loco:almi-stable")
+        elif item.startswith("loco:heft-stance"):
+            key = ("cycle", "stance")
+        elif item.startswith("loco:") and "-avoid" in item:
+            key = ("cycle", "avoid")
+        elif item in ("loco:heft-fine", "loco:sonic-fine"):
+            key = ("cycle_fine",)
+        elif item.startswith("simple:faucet-") and item.endswith("-hand50"):
+            key = ("simple_hand50",)
+        elif item.startswith("simple:faucet-") and item.endswith("-approach"):
+            key = ("simple_approach",)
+        elif item.startswith("simple:faucet-") and item.endswith("-balanced"):
+            key = ("simple_balanced",)
+        elif item.startswith("simple:faucet-") and "-center" in item:
+            key = ("simple_center", item.split("-")[-1])
+        elif item.startswith("simple:faucet-") and item.endswith("-transfer"):
+            key = ("simple_transfer",)
+        elif item.startswith("simple:faucet-"):
+            key = (
+                "simple_faucet",
+                "sweep" if "-sweep" in item else "side" if item.endswith("-side") else "direct",
+            )
+        elif item.startswith("grail:") and item.endswith(("-tension82", "-tension90", "-soft16", "-soft20", "-soft24", "-soft28")):
+            key = ("grail_tension", item.rsplit("-", 1)[1], item.startswith(("grail:beer_6__", "grail:alcohol_7__")))
+        elif item.startswith("grail:") and item.endswith("-surface"):
+            key = ("grail_surface",)
+        elif item.startswith("grail:") and item.endswith("-delayed"):
+            key = ("grail_delayed",)
+        elif item.startswith("grail:") and item.endswith(("-paired70", "-paired100")):
+            key = ("grail_paired",)
+        elif item.startswith("grail:") and item.endswith(("-pose70", "-pose100")):
+            key = ("grail_pose", item.rsplit("-", 1)[1])
+        elif item.startswith("grail:") and item.endswith(("-edge", "-hold80")):
+            key = ("grail_rescue", item.rsplit("-", 1)[1])
+        elif item.startswith("grail:") and item.endswith("-transfer"):
+            key = ("grail_ranked",)
+        elif item.startswith("grail:") and "-out" in item:
+            key = ("grail_shoulder",)
+        elif item.startswith("grail:") and item.endswith("-prep"):
+            key = ("grail_batch",)
+        elif item.startswith("grail:") and ("-bend" in item or "-ramp" in item):
+            key = ("grail_control", item.split("-")[0])
+        elif item.startswith("grail:") and ("-away" in item or item.endswith(("-fine", "-follow"))):
+            key = ("grail_retry", item.split("-")[0])
+        elif item.startswith("grail:"):
+            key = ("grail", bool(re.search(r"-y[0-9]+-g", item)))
+        else:
+            key = ("regular",)
+        groups.setdefault(key, []).append(item)
+    return list(groups.values())
+
+
+def run(ids):
+    insist(ids and len(ids) == len(set(ids)), "empty or duplicate selector")
+    if any(t.lower().startswith("robohome") for t in ids):
+        raise SystemExit(
+            "RoboHome lacks released G1 trajectories and physical reset data. No job launched."
+        )
+    groups = cohorts(ids)
+    if len(groups) > 1:
+        for group in groups:
+            run(group)
+        return
+    with subprocess.Popen(
+        [str(here / "go"), "runner.py", *ids], stdout=subprocess.PIPE, text=True
+    ) as p:
+        root = None
+        for line in p.stdout:
+            print(line, end="", flush=True)
+            if line.startswith(str(workspace / "experiments") + "/"):
+                root = Path(line.strip())
+        insist(p.wait() == 0 and root is not None, "batch failed; see technical_error.json")
+    publish(root)
+
+
+def publish(root):
+    audit = load(root / "execution_audit.json")
+    insist(audit["passed"], "batch audit failed")
+    chosen = [k for k, v in audit["cases"].items() if v["selected"]]
+    if not chosen:
+        print("No certificates", root)
+        return
+    if all(load(root / "cases" / k / "profile.json").get("proxy") for k in chosen):
+        print("Only proxy certificates, isolated review split", root)
+    staging = here / "staging" / root.name
+    subprocess.run([str(here / "delivery/go"), "package.py", str(root), str(staging)], check=True)
+    subprocess.run([str(here / "delivery/go"), "verify.py", str(staging)], check=True)
+    index()
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="command", required=True)
+    ranked = sub.add_parser("ranked", help="Replay an untested range from a source-only ranking")
+    ranked.add_argument("manifest", type=Path)
+    ranked.add_argument(
+        "code", choices=["grail:bottle", "simple:faucet", "simple:balanced", "simple:approach", "H01", "O03", "I04"]
+    )
+    ranked.add_argument("first", type=int)
+    ranked.add_argument("count", type=int)
+    sub.add_parser(
+        "precision", help="Audit local arm, wrist and held-bottle fidelity without stepping"
+    )
+    sub.add_parser("coverage", help="Reconcile strict, excluded and proxy replay evidence")
+    sub.add_parser("grippers", help="Audit cross-gripper timing on verified review exports")
+    sub.add_parser("index")
+    sub.add_parser("run").add_argument("ids", nargs="+")
+    sub.add_parser("publish").add_argument("experiment", type=Path)
+    a = p.parse_args()
+    if a.command == "ranked":
+        subprocess.run(
+            [
+                str(here / "go"),
+                "dojo_batch.py",
+                "run",
+                str(a.manifest.resolve()),
+                str(a.first),
+                str(a.count),
+                a.code,
+            ],
+            check=True,
+        )
+    elif a.command == "precision":
+        precision()
+    elif a.command in ("coverage", "grippers"):
+        script = "gripper_audit" if a.command == "grippers" else "flywheel_coverage"
+        with Path(__file__).open("rb") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            subprocess.run([str(here / "go"), f"tools/{script}.py"], check=True)
+    elif a.command == "index":
+        index()
+    elif a.command == "publish":
+        publish(a.experiment.resolve())
+    else:
+        run(a.ids)
