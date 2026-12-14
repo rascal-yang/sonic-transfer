@@ -8,13 +8,15 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import admission
 from sonic_transfer.common import require, read, sha, save, now
 
-RELOCATE = '''"""Build a file-backed local strict index after extracting a HUMANO v2.2 campaign."""
+RELOCATE = '''"""Build a file-backed local training index after extracting a HUMANO v2.2 campaign."""
 from pathlib import Path
 import hashlib,json
 base=Path(__file__).resolve().parent
-idx=json.loads((base/"new_strict.json").read_text())
+index_name = "physical.json" if (base/"new_physical.json").exists() else "strict.json"
+idx=json.loads((base/("new_"+index_name)).read_text())
 if hashlib.sha256((base/"catalog.json").read_bytes()).hexdigest()!=idx["catalog_sha256"]:
     raise ValueError("catalog drift")
 for row in idx["train"]:
@@ -26,15 +28,18 @@ for row in idx["train"]:
         if hashlib.sha256((root/name).read_bytes()).hexdigest()!=h:
             raise ValueError(name)
     row["root"]=str(root)
-(base/"strict.json").write_text(json.dumps(idx,ensure_ascii=False,indent=1))
-print(len(idx["train"]),idx["frames"],base/"strict.json")
+(base/index_name).write_text(json.dumps(idx,ensure_ascii=False,indent=1))
+print(len(idx["train"]),idx["frames"],base/index_name)
 '''
 
 
 def pack(folder):
     start = now()
     t = time.monotonic()
-    idx = read(folder / "new_strict.json")
+    physical = admission.policy(read(folder / "campaign.json")) == admission.PHYSICAL
+    index_name = "physical.json" if physical else "strict.json"
+    idx = read(folder / ("new_" + index_name))
+    require((idx.get("admission") == admission.PHYSICAL) == physical, "index policy drift")
     require(
         idx["episodes"] and read(folder / "summary.json")["end_to_end_checks"],
         "final admission required",
@@ -63,7 +68,7 @@ def pack(folder):
                 stream.addfile(info, io.BytesIO(data))
 
         for f in (
-            "new_strict.json",
+            "new_" + index_name,
             "catalog.json",
             "summary.json",
             "trajectories.csv",
@@ -72,9 +77,9 @@ def pack(folder):
             add(f, (folder / f).read_bytes())
         add("prepare_index.py", RELOCATE.encode())
         instructions = f"""# {folder.name} · HUMANO v2.2
-本包仅含本批新增的 {idx["episodes"]} 条严格合格轨迹，共 {idx["frames"]} 帧。每个 packages 子目录保留原训练分区、原精度指令、视频、场景、校验和独立复验记录。相同资产在归档内使用硬链接。请用 tar -xzf 解压整个目录。
+本包仅含本批新增的 {idx["episodes"]} 条{"物理验收并复验通过的" if physical else "严格合格"}轨迹，共 {idx["frames"]} 帧。每个 packages 子目录保留原训练分区、原精度指令、视频、场景、校验和独立复验记录。相同资产在归档内使用硬链接。请用 tar -xzf 解压整个目录。
 
-运行 python3 prepare_index.py 校验文件并产生当前路径的 strict.json。使用 sonic-transfer/harness/tools/dataset.py 的 TrainingFrames 读取。new_strict.json 和实验溯源路径保留原工作区位置。catalog.json 是训练筛选前的完整索引快照，选择训练样本以 strict.json 为准。仿真回放需要原 HUMANO SONIC 运行环境。
+运行 python3 prepare_index.py 校验文件并产生当前路径的 {index_name}。使用 sonic-transfer/harness/tools/dataset.py 的 TrainingFrames 读取。new_{index_name} 和实验溯源路径保留原工作区位置。catalog.json 用于核对历史基线，选择训练样本以 {index_name} 为准。仿真回放需要原 HUMANO SONIC 运行环境。
 """
         add("README.md", instructions.encode())
         for row in idx["train"]:

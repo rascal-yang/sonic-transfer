@@ -1,5 +1,7 @@
 # HUMANO 跨数据源回放
 
+新批次默认按物理任务成功入库，详见[批量转换说明](EFFICIENCY.md)。独立回放和文件复验仍须通过。新库使用 `physical.json`，历史批次沿用冻结的判据和索引。
+
 [提篮批量迁移与扶瓶分段复核](BASKET_RANK.md) 包含 R02 按源去重入口及本轮 128 次试位的排除依据。
 
 [开门第 49 条与扶瓶滑移](SURFACE_DRIFT.md) 记录固定命令后 3 毫米试位的对照、原片视频与扶瓶排除证据。
@@ -16,7 +18,7 @@
 
 [抓袋投放与左臂误差复核](BAG_ARM.md) 记录 84 次试位、稳定性与贴壁判据。
 
-运行 `./flywheel coverage` 重新核对[各来源覆盖与排除原因](coverage.json)。统计包括去重后的基础候选，以及复核区所有版本。复核区同一原始文件的不同版本单独保留，sources 按原始文件哈希去重。通过 `./go tools/flywheel_coverage.py --check` 识别过期快照。训练只读 [strict.json](strict.json)。
+运行 `./flywheel coverage` 重新核对[各来源覆盖与排除原因](coverage.json)。统计包括去重后的基础候选，以及复核区所有版本。复核区同一原始文件的不同版本单独保留，sources 按原始文件哈希去重。通过 `./go tools/flywheel_coverage.py --check` 识别过期快照。旧版严格流程读取 [strict.json](strict.json)。
 
 [GRAIL 闭指时长与持握力度](GRAIL_CLOSURE.md) 收录新增的啤酒瓶示范、全身对比视频和其余候选的排除证据。
 

@@ -1,4 +1,4 @@
-"""Reconcile source-level campaign outcomes with immutable contracts and strict training selection."""
+"""Reconcile source-level campaign outcomes with immutable contracts and the frozen admission policy."""
 
 import sys, json, csv, shutil, time, argparse
 from pathlib import Path
@@ -8,6 +8,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sonic_transfer.common import now, require, sha, read
+import admission
 from efficiency_queue import plans, HERE
 from autoqueue import atomic
 
@@ -139,6 +140,7 @@ def audit_job(folder, i, job, strict, meta, final):
         raw_sha=key,
         status="undispatched",
         strict=False,
+        admitted=False,
         attempted=False,
     )
     path = folder / f"{i:04}"
@@ -180,7 +182,9 @@ def audit_job(folder, i, job, strict, meta, final):
             and c["deadline"] <= meta["deadline"]
             and c["deadline"] - c["start"] == 600
             and c["raw_sha"] == key
-            and c["queue_sha"] == sha(folder / "plan.json"),
+            and c["queue_sha"] == sha(folder / "plan.json")
+            and Path(c["campaign"]) == folder.parent.resolve() / "campaign.json"
+            and admission.policy(c) == admission.policy(meta),
             "clock or input mismatch",
         )
         r.update(start=c["started_at"], deadline=c["deadline_at"])
@@ -202,6 +206,7 @@ def audit_job(folder, i, job, strict, meta, final):
         audit["passed"]
         and audit["cases"][row["name"]] == done == read(case / "done.json")
         and record["budget"]["trajectory"] == c
+        and admission.frozen_policy(root) == admission.policy(meta)
         and row["raw_sha"] == key
         and row["source"] == r["source"]
         and row["source_token_copy"] == row["source_token_mix"] == 0,
@@ -251,7 +256,7 @@ def audit_job(folder, i, job, strict, meta, final):
             r["first_physical"] = phase
         r["physical"] |= a["physical"]
         r["quality"] |= a["quality"]
-        r["base_accepted"] |= a["accepted"]
+        r["base_accepted"] |= a["physical"] and a["quality"]
         if f.parent.name == done["selected"]:
             r.update(
                 selected=str(f.parent),
@@ -262,12 +267,12 @@ def audit_job(folder, i, job, strict, meta, final):
             )
             replay = read(f.parent / "replay.json")
             require(
-                replay["certified"]
+                admission.certified(a, replay, admission.policy(meta))
                 and replay["exact"]
                 and all(replay["matched"].values())
                 and replay["integration_sha"] == a["integration_sha"]
                 and a["accepted"]
-                and not a["strict_precheck"]["issues"],
+                and admission.precheck_pass(a),
                 "certification",
             )
             r.update(
@@ -333,8 +338,10 @@ def audit_job(folder, i, job, strict, meta, final):
                 and not st.get("proxy"),
                 "strict key mismatch",
             )
-            r.update(strict=True, frames=x["frames"], strict_stage=r["stage"])
-        elif final:
+            r.update(admitted=True, frames=x["frames"], admitted_stage=r["stage"])
+            if admission.policy(meta) == admission.STRICT:
+                r.update(strict=True, strict_stage=r["stage"])
+        elif final and admission.policy(meta) == admission.STRICT:
             r["failure"] = "strict_index_excluded"
     elif final:
         require(key not in strict, "unverified publication")
@@ -356,6 +363,7 @@ def summarize(rows, wall):
         )),
         failures=dict(Counter(r.get("failure") for r in data if r.get("failure"))),
         physical_increment={s: sum(r.get("first_physical") == s for r in data) for s in STAGES},
+        admitted_increment={s: sum(r.get("admitted_stage") == s for r in data) for s in STAGES},
         strict_increment={s: sum(r.get("strict_stage") == s for r in data) for s in STAGES},
         mean_s=float(np.mean(elapsed)) if elapsed else None,
         p50_s=float(np.median(elapsed)) if elapsed else None,
@@ -369,6 +377,7 @@ def summarize(rows, wall):
         "certified",
         "verified",
         "strict",
+        "admitted",
         "automatic",
         "attempts",
         "steps",
@@ -382,18 +391,20 @@ def summarize(rows, wall):
         "frames",
     ):
         result[k] = sums(k)
-    for k in ("direct", "physical", "quality", "strict", "automatic"):
+    for k in ("direct", "physical", "quality", "strict", "admitted", "automatic"):
         result[k + "_rate"] = result[k] / n if n else None
-    for k in ("strict", "frames"):
+    for k in ("strict", "admitted", "frames"):
         result[k + "_hour"] = result[k] * 3600 / wall
     return result
 
 
 def build(folder, final=False):
     meta = read(folder / "campaign.json")
+    physical = admission.policy(meta) == admission.PHYSICAL
+    index_name = "physical.json" if physical else "strict.json"
     require(
         sha(folder / "campaign.json") == (folder / "campaign.sha256").read_text()
-        and sha(folder / "baseline.json") == meta["initial_strict"],
+        and sha(folder / "baseline.json") == meta.get("initial_index", meta.get("initial_strict")),
         "campaign drift",
     )
     baseline = read(folder / "baseline.json")
@@ -412,10 +423,11 @@ def build(folder, final=False):
         end = finish["end"]
         require(
             wall <= 10800
-            and sha(folder / "strict.json") == finish["strict_sha"] == sha(HERE / "strict.json"),
-            "late or stale strict index",
+            and sha(folder / index_name) == finish["physical_sha" if physical else "strict_sha"]
+            and (physical or finish["strict_sha"] == sha(HERE / "strict.json")),
+            "late or stale campaign index",
         )
-        idx = read(folder / "strict.json")
+        idx = read(folder / index_name)
         strict = {r["source_sha256"]: r for r in idx["train"] if r["source_sha256"] not in known}
         require(
             len(strict) + len(known) == idx["episodes"]
@@ -430,6 +442,7 @@ def build(folder, final=False):
     require(not set(known) & {r["raw_sha"] for r in rows}, "old source in queue")
     report = dict(
         campaign=meta["id"],
+        admission=admission.policy(meta),
         start=meta["start"],
         end=end,
         wall_s=wall,
@@ -474,11 +487,12 @@ def build(folder, final=False):
             "proxy entered training",
         )
         require(
-            report["total"]["strict"] == len(strict)
+            report["total"]["admitted"] == len(strict)
             and report["total"]["frames"] + baseline["frames"] == idx["frames"],
             "delta mismatch",
         )
-        shutil.copyfile(HERE / "catalog.json", folder / "catalog.json")
+        if not physical:
+            shutil.copyfile(HERE / "catalog.json", folder / "catalog.json")
         seen = 0
         keep = []
         for r in idx["train"]:
@@ -493,10 +507,10 @@ def build(folder, final=False):
             by_task=dict(Counter(x["task"] for x in keep)),
             by_source=dict(Counter(x["source"] for x in keep)),
         )
-        atomic(folder / "new_strict.json", new)
+        atomic(folder / ("new_" + index_name), new)
         from tools.dataset import TrainingFrames
 
-        for f in ("strict.json", "new_strict.json"):
+        for f in (index_name, "new_" + index_name):
             if not read(folder / f)["train"]:
                 continue
             db = TrainingFrames(folder / f)

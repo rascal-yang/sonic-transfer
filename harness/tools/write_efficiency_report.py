@@ -9,6 +9,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sonic_transfer.common import read, save, require
 from tools.efficiency_report import table
+import admission
 from tools.efficiency_videos import sources
 
 
@@ -55,10 +56,45 @@ def bottle_report(folder, result):
     return lines
 
 
+def physical_report(folder, report, preview):
+    sources(folder, preview)
+    t = report["total"]
+    lines = [
+        f"# {folder.name} · SONIC 1.0 物理验收入库",
+        "",
+        f"{report['start']} 至 {report['end']}，共 {report['wall_s']:.1f} 秒。",
+        "",
+        "物理通过以任务原判据为准。入库还需真初态独立精确回放和导出文件复验。额外动作质量告警保留供分析。",
+        "",
+        f"共处理 {t['completed']} 条，物理通过 {t['physical']} 条。"
+        + ("尚未汇总入库索引。" if preview else
+           f"新增入库 {t['admitted']} 条、{t['frames']:,} 帧，每小时 {t['admitted_hour']:.2f} 条。"),
+        "",
+        "|来源|完成|物理通过|文件复验|入库|原位 / G / 局部入库|",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for source, a in report["sources"].items():
+        lines.append(f"|{source}|{a['completed']}|{a['physical']}|{a['verified']}|"
+                     f"{a['admitted']}|{stages(a['admitted_increment'])}|")
+    if not preview:
+        table(folder / "datasets.csv", [dict(source=k, **a) for k, a in report["sources"].items()])
+        save(folder / "timing.json", dict(
+            start=report["start"], end=report["end"], total_s=report["wall_s"],
+            planning_freeze_worker_s=t["planning_s"], simulation_worker_s=t["simulation_s"],
+            ego_render_worker_s=t["rendering_s"], unmeasured="unknown",
+        ))
+        lines += ["", "[训练索引](physical.json) · [增量索引](new_physical.json) · "
+                  "[逐条记录](trajectories.csv) · [视频记录](video_sources.json)"]
+    dest = "report_preview.md" if preview else "REPORT.md"
+    (folder / dest).write_text("\n".join(lines) + "\n")
+
+
 def build(folder, preview=False):
     meta = read(folder / "campaign.json")
     report = read(folder / ("progress.json" if preview else "summary.json"))
     rows = read(folder / ("progress_rows.json" if preview else "trajectories.json"))
+    if admission.policy(meta) == admission.PHYSICAL:
+        return physical_report(folder, report, preview)
     b = report["baseline"]
     t = report["total"]
     n = t["completed"]

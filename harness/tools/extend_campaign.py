@@ -65,17 +65,18 @@ def select(code, rows, seen):
     return jobs
 
 
-def dry(job):
+def dry(job, admission="strict"):
     import runner
 
     with tempfile.TemporaryDirectory(dir=q.HERE) as td:
         p = Path(td)
         t = time.monotonic()
-        save(p / "campaign.json", dict(stop_dispatch=t + 9900, deadline=t + 10800))
+        save(p / "campaign.json", dict(stop_dispatch=t + 9900, deadline=t + 10800, admission=admission))
         plan = save_batch(p, "initial", [job], {job["code"]: "dry_check"})
         os.environ[q.CLOCK] = json.dumps(
             dict(
                 campaign=str(p / "campaign.json"),
+                admission=admission,
                 queue=str(plan),
                 queue_sha=sha(plan),
                 scheduler_sha=sha(Path(q.__file__)),
@@ -117,7 +118,7 @@ def main():
         if group[0]["code"] == "loco":
             samples = group[:3]
         for j in samples:
-            dry(j)
+            dry(j, read(p / "campaign.json").get("admission", "strict"))
     if args.submit:
         require(
             len(args.codes) == 3 and time.monotonic() < read(p / "campaign.json")["stop_dispatch"],

@@ -14,6 +14,7 @@ import time
 import uuid
 from datetime import datetime, timedelta
 import psutil
+import admission
 import autoqueue as q
 from sonic_transfer.common import ROOT, TZ, now, read, save, sha, require
 from tools import expand
@@ -39,6 +40,11 @@ PINNED = [
         "efficiency_queue.py",
         "runner.py",
         "efficiency.py",
+        "admission.py",
+        "../multi/export_v22.py",
+        "tools/physical_index.py",
+        "tools/dataset.py",
+        "tools/efficiency_report.py",
         "delivery/package.py",
         "delivery/verify.py",
         "flywheel",
@@ -55,12 +61,15 @@ def initial():
     return q.jobs_for(batches), batches
 
 
-def create(jobs, batches):
+def create(jobs, batches, policy=admission.PHYSICAL):
     t = time.monotonic()
     dt = datetime.now(TZ)
     folder = HERE / "queues" / (dt.strftime("%Y%m%d_%H%M%S_") + uuid.uuid4().hex[:8])
     folder.mkdir()
-    shutil.copyfile(HERE / "strict.json", folder / "baseline.json")
+    baseline = HERE / "strict.json"
+    if policy == admission.PHYSICAL and (HERE / "physical.json").exists():
+        baseline = HERE / "physical.json"
+    shutil.copyfile(baseline, folder / "baseline.json")
     save(folder / "screening.json", batches)
     meta = dict(
         id=folder.name,
@@ -73,7 +82,8 @@ def create(jobs, batches):
         boot=BOOT.read_text(),
         workers=[6, 12],
         limit_s=q.LIMIT,
-        initial_strict=sha(folder / "baseline.json"),
+        admission=policy,
+        initial_index=sha(folder / "baseline.json"),
         hashes={str(p): sha(p) for p in PINNED},
     )
     save(folder / "campaign.json", meta)
@@ -177,7 +187,7 @@ def execute(folder):
         meta["boot"] == BOOT.read_text()
         and sha(folder / "campaign.json") == (folder / "campaign.sha256").read_text()
         and all(sha(p) == v for p, v in meta["hashes"].items())
-        and meta["initial_strict"] == sha(folder / "baseline.json"),
+        and meta.get("initial_index", meta.get("initial_strict")) == sha(folder / "baseline.json"),
         "resume clock or code drift",
     )
     if (folder / "finished.json").exists():
@@ -275,6 +285,11 @@ def execute(folder):
         event(folder, action="paused", remaining_s=meta["deadline"] - time.monotonic())
         return
     event(folder, action="queue_closed", pending=len(pending))
+    if admission.policy(meta) == admission.PHYSICAL:
+        from tools.physical_index import publish
+
+        publish(folder)
+        return
     with (folder / "index.log").open("ab") as log:
         for cmd in (
             [HERE / "flywheel", "index"],
@@ -302,6 +317,7 @@ def execute(folder):
 
 def main(argv):
     parser = argparse.ArgumentParser()
+    parser.add_argument("--admission", choices=[admission.PHYSICAL, admission.STRICT])
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--run", action="store_true")
     args = parser.parse_args(argv)
@@ -311,7 +327,11 @@ def main(argv):
         if args.resume:
             require(args.run, "resume requires --run")
             folder = args.resume.resolve()
+            require(not args.admission or args.admission == admission.policy(read(folder / "campaign.json")),
+                    "cannot change admission on resume")
         else:
+            policy = args.admission or admission.PHYSICAL
+            print("Admission", policy, flush=True)
             jobs, batches = initial()
             print(
                 "Preflight",
@@ -321,6 +341,7 @@ def main(argv):
             )
             if not args.run:
                 return
-            require(jobs, "empty")
-            folder = create(jobs, batches)
+            # A previous campaign may have exhausted the initial cohort. Bulk inputs
+            # can still be supplied via extend_campaign.py before the dispatch cutoff.
+            folder = create(jobs, batches, policy)
         execute(folder)

@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import mujoco as mj
+import admission
 from sonic_transfer.common import now, require, save, read, sha, digest, rot
 from sonic_transfer.source import model
 from sources import HINGE, LID
@@ -65,8 +66,10 @@ def render(path, preview=False, campaign=None):
             and replay["integration_sha"] == a["integration_sha"],
             "uncertified",
         )
+        physical = admission.frozen_policy(root) == admission.PHYSICAL
         if campaign is None:
-            index = read(Path(__file__).resolve().parents[1] / "strict.json")
+            index_name = "physical.json" if physical else "strict.json"
+            index = read(Path(__file__).resolve().parents[1] / index_name)
             require(
                 any(r["integration"] == a["integration_sha"] for r in index["train"]), "not indexed"
             )
@@ -138,7 +141,8 @@ def render(path, preview=False, campaign=None):
         if task == "bottle":
             axis = rot(states[:, j + 3 : j + 7]).as_matrix()[:, :, 2]
             delta = np.rad2deg(np.arccos((axis @ row["source_end_axis"]).clip(-1, 1)))
-            require(abs(delta[-50:].max() - np.rad2deg(a["axis_error_rad"]["maximum"])) < 1e-6, "axis")
+            if "axis_error_rad" in a:
+                require(abs(delta[-50:].max() - np.rad2deg(a["axis_error_rad"]["maximum"])) < 1e-6, "axis")
     else:
         pos = states[:, :3]
     n = len(states) - 1
@@ -146,6 +150,8 @@ def render(path, preview=False, campaign=None):
     recipe = plan["recipe"]
     method = ("原位" if path.name == "try00" else "G 摆位") if recipe == "direct" else "局部修复"
     verdict = "严格入库" if selected else "未通过"
+    if selected and physical:
+        verdict = "物理验收入库"
     if selected and campaign:
         verdict = "独立回放及文件复验通过"
     if task == "marker":

@@ -302,6 +302,9 @@ def publish_episode(base, idx, offset, path):
         flags=a["flags"],
         metrics=a["metrics"],
     )
+    if "admission" in a:
+        replay["admission"] = a["admission"]
+        replay["strict_precheck"] = a["strict_precheck"]
     save(str(p) + "_replay.json", replay)
     episode = dict(
         episode_index=idx,

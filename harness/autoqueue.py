@@ -1,5 +1,6 @@
 """Run first-exposure cohorts on independent 600-second clocks. Index validated exports once."""
 
+import admission
 import argparse, concurrent.futures as futures, fcntl, json, os, signal, subprocess, time, traceback, uuid
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -44,7 +45,8 @@ def binding(record, files):
             and clock["campaign"] == str(campaign)
             and clock["start"] < meta["stop_dispatch"]
             and clock["deadline"] <= meta["deadline"]
-            and clock.get("bulk") == job.get("bulk"),
+            and clock.get("bulk") == job.get("bulk")
+            and admission.policy(clock) == admission.policy(meta),
             "global clock drift",
         )
         files.append(campaign)
@@ -156,7 +158,8 @@ def one(plan, i, plan_sha):
         expand.KEY: json.dumps(scope),
     }
     if data.get("campaign"):
-        clock.update(campaign=data["campaign"], bulk=job.get("bulk"))
+        clock.update(campaign=data["campaign"], bulk=job.get("bulk"),
+                     admission=admission.policy(read(data["campaign"])))
         require(
             sha(plan) == plan_sha and t < read(data["campaign"])["stop_dispatch"], "dispatch closed"
         )

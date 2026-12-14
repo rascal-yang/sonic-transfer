@@ -3,6 +3,7 @@
 from pathlib import Path
 import os, shutil, sys
 import numpy as np
+import admission
 import export_v22
 from vision import video
 from placement_review import released_on_cue
@@ -34,12 +35,7 @@ def render(path):
     a = read(path / "result.json")
     cert = read(path / "replay.json")
     require(
-        cert["certified"]
-        and cert["exact"]
-        and a["accepted"]
-        and a["physical"]
-        and not a["flags"]
-        and a["quality"]
+        admission.certified(a, cert, admission.frozen_policy(root))
         and cert["deformation"] == a["deformation"],
         "unqualified",
     )

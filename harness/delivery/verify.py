@@ -7,6 +7,7 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 import pyarrow.parquet as pq
+import admission
 from campaign import MATCH
 from dynamics import simulate
 from gates import shape
@@ -77,27 +78,31 @@ def check(dest, item):
     a, r, s = simulate(model, profile, start["qpos"], hands, dummy, tokens)
     with np.load(path.parent / "reference.npz") as ref:
         deformation, flags = shape(model, ref["pose"], ref["measured"], r["qpos"])
-    require(not flags and deformation == result["deformation"] and a["accepted"], "deformation")
-    require(all(a[k] == result[k] for k in MATCH), "physics mismatch")
+    name = admission.frozen_policy(experiment)
+    physical = name == admission.PHYSICAL
+    require(admission.certified(result, read(path / "replay.json"), name), "replay certificate")
+    require(deformation == result["deformation"] and (physical or not flags), "deformation")
+    admission.apply(a, name)
+    require(a["accepted"], "task failed on exported commands")
     if "resume_marker" in profile:
         from tools.review_marker import review as check_marker
 
         geometry = check_marker(model, r["qpos"], a)
         require(
-            geometry == result["marker_geometry"] and not geometry["warnings"], "marker opposition"
+            geometry == result["marker_geometry"] and (physical or not geometry["warnings"]), "marker opposition"
         )
     if "door_finger_weight" in profile:
         from tools.washer_refine import metrics as door_metrics
 
         with np.load(path.parent / "reference.npz") as ref:
             quality = door_metrics(model, ref, r["qpos"])
-        require(quality == result["door_fidelity"] and not quality["flags"], "door hands")
+        require(quality == result["door_fidelity"] and (physical or not quality["flags"]), "door hands")
     if "washer_blend" in profile:
         from tools.washer_refine import metrics as washer_metrics
 
         with np.load(path.parent / "reference.npz") as ref:
             quality = washer_metrics(model, ref, r["qpos"])
-        require(quality == result["washer_fidelity"] and not quality["flags"], "washer hands")
+        require(quality == result["washer_fidelity"] and (physical or not quality["flags"]), "washer hands")
     if profile.get("lane") == "mp_can":
         from mp_can import fidelity
 
@@ -105,7 +110,7 @@ def check(dest, item):
             quality = fidelity(model, ref, r["qpos"])
         require(
             quality == result["can_fidelity"]
-            and not quality["flags"]
+            and (physical or not quality["flags"])
             and a["can_audit"] == result["can_audit"],
             "MP grip or shape mismatch",
         )
@@ -118,18 +123,20 @@ def check(dest, item):
         from tools.review_basket import posture
 
         inspection = posture(model, r["qpos"])
-        require(inspection == result["basket_review"] and not inspection["warnings"], "basket tilt")
+        require(inspection == result["basket_review"] and (physical or not inspection["warnings"]), "basket tilt")
 
         with np.load(path.parent / "reference.npz") as ref:
             scores = precision(model, ref, r["qpos"])
+        if physical:
+            a["flags"].extend(scores["flags"])
         require(
             a["basket"] == result["basket"]
             and scores == result["basket_fidelity"]
-            and not scores["flags"],
+            and (physical or not scores["flags"]),
             "basket contact, support or source fidelity",
         )
     if profile["task"] == "faucet":
-        require(a["lever"]["passed"] and a["lever"] == result["lever"], "lever contact")
+        require((physical or a["lever"]["passed"]) and a["lever"] == result["lever"], "lever contact")
     if "deposit_mm" in profile or "pitch_relief" in profile:
         from deposit import check_motion
 
@@ -151,14 +158,21 @@ def check(dest, item):
 
         with np.load(path.parent / "reference.npz") as ref:
             quality = phase(model, r["qpos"], hands, ref["measured"])
-            require(quality == result["handle_phase"] and not quality["warnings"], "handle phase")
+            require(quality == result["handle_phase"] and (physical or not quality["warnings"]), "handle phase")
     if "original_horizon" in result:
         require(a["original_horizon"] == result["original_horizon"], "hold prefix changed")
     if profile["task"] == "warehouse":
         require(
-            a["warehouse"] == result["warehouse"] and not a["warehouse"]["warnings"],
+            a["warehouse"] == result["warehouse"] and (physical or not a["warehouse"]["warnings"]),
             "door phase mismatch",
         )
+    if physical:
+        a["flags"].extend(flags)
+        a["quality"] = not a["flags"]
+        require(a["flags"] == result["flags"], "quality diagnostic drift")
+        require(meta["admission"] == name and meta["accepted"] and meta["result"]["final_success"],
+                "exported admission mismatch")
+    require(all(a[k] == result[k] for k in MATCH), "physics mismatch")
     require(released_on_cue(profile, a), "early slip or no verified release over bin")
     require(
         set(start) == set(s) and all(np.array_equal(start[k], s[k]) for k in s), "start history"
@@ -195,6 +209,8 @@ def check(dest, item):
         integration=a["integration_sha"],
         match=True,
         accepted=a["accepted"],
+        admission=name,
+        physical=a["physical"],
     )
 
 
@@ -248,6 +264,9 @@ def roundtrip(dest):
             "manifest",
         )
         root = Path(index[0]["path"]).parents[2]
+        policy = admission.frozen_policy(root)
+        if policy == admission.PHYSICAL:
+            require(not review and len(index) == 1, "physical campaign requires one real source")
         rt = folder / "runtime.json"
         subprocess.run(
             [str(WRAPPER), str(CHECK), "--load-models", "--out", str(rt)],
@@ -277,6 +296,7 @@ def roundtrip(dest):
                 or p.suffix in [".onnx", ".yaml"]
                 or p.name
                 in [
+                    "admission.py",
                     "simple_turn.py",
                     "washer_refine.py",
                     "retail.py",
@@ -328,7 +348,7 @@ def roundtrip(dest):
         meta.update(read(root / "experiment.json"))
         meta.update(experiment_id=folder.name, created_at=started, cases=index)
         meta["purpose"].update(
-            hypothesis="Lossless independent v2.2 replay and deformation gate from serialized commands.",
+            hypothesis="Verify native task outcome, exact states and diagnostics from serialized v2.2 commands.",
             baseline_paths=[str(root)],
             planned_changes=[
                 "only command storage, use packaged scene and initial snapshot, no pose fed to decoder"
@@ -351,6 +371,7 @@ def roundtrip(dest):
             for p in [
                 HERE / "verify.py",
                 HERE / "placement_review.py",
+                HERE.parent / "admission.py",
                 HERE.parent / "bag.py",
                 HERE.parent / "gates.py",
                 HERE.parent / "dynamics.py",
@@ -426,6 +447,8 @@ def roundtrip(dest):
             "roundtrip",
         )
         prefix = "review_v22_" if review else "flywheel_v22_"
+        if policy == admission.PHYSICAL:
+            prefix = "physical_v22_"
         out = ROOT / "exports" / (prefix + root.name.removesuffix("_humano_replay"))
         require(not out.exists(), "duplicate")
         tmp = out.with_name("." + out.name + ".partial")
@@ -458,7 +481,7 @@ def roundtrip(dest):
             folder / "execution_audit.json", dict(passed=True, published=str(out), results=results)
         )
         (folder / "REPORT.md").write_text(
-            f"# {folder.name}\n\n{split} 分区。{started} 至 {end}，预检 {t1 - t:.2f} 秒，模拟 {sim:.2f} 秒，规划与渲染 0 秒，总计 {wall:.2f} 秒。\n\n基线 {root.name}。HUMANO G1 Dex3，SONIC 1.0 CPU，ORT 1.23.2，TRT 10.13.0.35。按 v2.2 导出指令从真实初态重放。流程和验收版本见 experiment.json、hashes.json。全量状态、控制及任务和形变判据复核通过 {len(results)}/{len(index)} 个场景。\n\n{out}\n"
+            f"# {folder.name}\n\n{split} 分区。{started} 至 {end}，预检 {t1 - t:.2f} 秒，模拟 {sim:.2f} 秒，规划与渲染 0 秒，总计 {wall:.2f} 秒。\n\n基线 {root.name}。HUMANO G1 Dex3，SONIC 1.0 CPU，ORT 1.23.2，TRT 10.13.0.35。按 v2.2 导出指令从真实初态重放。流程和验收版本见 experiment.json、hashes.json。按 {policy} 复核全量状态、控制和任务结果，形变记录一致，复验通过 {len(results)}/{len(index)} 个场景。\n\n{out}\n"
         )
         if clock:
             require(time.monotonic() < clock["deadline"], "trajectory expired before publication")

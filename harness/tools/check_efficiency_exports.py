@@ -9,9 +9,12 @@ from tools.choose_variants import screen
 from tools.strict_index import proof
 from sonic_transfer.common import now, read, sha, require
 from autoqueue import atomic
+import admission
 
 
 def inspect(folder):
+    config = read(folder / "campaign.json")
+    physical = admission.policy(config) == admission.PHYSICAL
     baseline = {x["source_sha256"] for x in read(folder / "baseline.json")["train"]}
     checked = folder / "incremental"
     checked.mkdir(exist_ok=True)
@@ -21,6 +24,17 @@ def inspect(folder):
             continue
         dest = checked / (job["integration"] + ".json")
         if dest.exists():
+            continue
+        if physical:
+            from tools.efficiency_report import audit_job
+            from tools.physical_index import entry
+
+            batch = f.parents[1]
+            i = int(f.parent.name)
+            spec = read(batch / "plan.json")["jobs"][i]
+            row = entry(audit_job(batch, i, spec, {}, config, False))
+            require(row["source_sha256"] not in baseline, "duplicate source")
+            atomic(dest, dict(at=now(), row=row, flags=[], proof=proof(row), source_result=str(f)))
             continue
         path = Path(job["verification"])
         record = read(path / "execution_audit.json")

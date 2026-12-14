@@ -40,7 +40,33 @@ def validate_reviewers(info):
     )
 
 
-def validate(rows, total):
+def validate_receipt(row):
+    """Require a matching independent file replay, even for relocated packages."""
+    root = Path(row["root"])
+    path = root / "verification.json"
+    verify(checksum(path) == row["verification_sha256"], "changed verification")
+    receipt = json.loads(path.read_text())
+    item, = receipt["results"]
+    idx = root / "index.json"
+    verify(checksum(idx) == receipt["files"]["index.json"], "changed export")
+    exported, = json.loads(idx.read_text())
+    verify(
+        item["admission"] == row["admission"] == "physical_v1"
+        and item["physical"] and item["accepted"] and item["match"]
+        and item["experiment"] == row["experiment_id"]
+        and item["steps"] == 4 * row["frames"]
+        and all(item[k] == row[k] for k in ("dataset", "episode", "frames", "integration"))
+        and exported["split"] == "train" and not exported["proxy"]
+        and exported["sha"] == row["source_sha256"]
+        and all(exported[k] == row[k] for k in ("path", "dataset", "episode", "experiment_id",
+                                              "source", "task", "frames"))
+        and row["parquet_sha256"] == receipt["files"][row["dataset"] + "/data/chunk-000/episode_000000.parquet"]
+        and row["video_sha256"] == receipt["files"][row["dataset"] + "/videos/chunk-000/observation.images.ego_view/episode_000000.mp4"],
+        "unverified physical training sample",
+    )
+
+
+def validate(rows, total, *, physical=False):
     start = 0
     sources = set()
     integrations = set()
@@ -50,16 +76,22 @@ def validate(rows, total):
         )
         sources.add(r["source_sha256"])
         integrations.add(r["integration"])
+        native = physical and r.get("admission") == "physical_v1"
+        verify(native or "admission" not in r, "unexpected admission")
         verify(
             r["dataset"].startswith("train/external/")
             and not r.get("proxy")
-            and not r["flags"]
+            and (native or not r["flags"])
             and r["measured_hand"]
             and r["frames"] > 0
             and r["start"] == start
             and r["stop"] == start + r["frames"],
             "unsafe training row",
         )
+        if native:
+            validate_receipt(r)
+            start = r["stop"]
+            continue
         if r.get("task") == "can":
             c = r.get("can") or {}
             verify(
@@ -220,7 +252,7 @@ def validate(rows, total):
                 "marker review missing or failed",
             )
         start = r["stop"]
-    verify(start == total and start > 0, "total")
+    verify(start == total and (start > 0 or (physical and not rows)), "total")
 
 
 class TrainingFrames:
@@ -235,7 +267,8 @@ class TrainingFrames:
         )
         validate_reviewers(info)
         self.rows = info["train"]
-        validate(self.rows, info["frames"])
+        verify(info.get("admission") in (None, "physical_v1"), "unknown admission")
+        validate(self.rows, info["frames"], physical=info.get("admission") == "physical_v1")
         self.ends = [r["stop"] for r in self.rows]
         self.inputs = []
         self.opened = {}
@@ -267,7 +300,7 @@ class TrainingFrames:
             self.inputs.append((base, sum(v["length"] for v in records[:ep])))
 
     def __len__(self):
-        return self.ends[-1]
+        return self.ends[-1] if self.ends else 0
 
     def __getitem__(self, i):
         if i < 0 or i >= len(self):

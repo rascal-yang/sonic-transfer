@@ -29,6 +29,7 @@ from sonic_transfer.source import model
 from sonic_transfer.records import CAP, CHECK, FIXTURE, PACKAGE, SKILLS, WRAPPER
 from sonic_transfer.simulation import robot_overlap
 from contact_review import preflight
+import admission
 from campaign import verify_contract, interface, MATCH
 from sources import DAY, HERE as MULTI, T
 from adapters import HERE, cases, landmarks
@@ -1390,6 +1391,10 @@ def run(case, q, tape, commands=None):
         a["flags"] += flags
         a["quality"] = not a["flags"]
         a["accepted"] = a["quality"] and a["physical"]
+        if commands is not None:
+            from efficiency import clock
+
+            admission.apply(a, admission.policy(clock()))
         if "resume_marker" in row and a["accepted"]:
             from tools.review_marker import review as check_marker
 
@@ -1427,6 +1432,8 @@ def run(case, q, tape, commands=None):
 
 
 def publishable(a):
+    if admission.policy(a) == admission.PHYSICAL:
+        return a["accepted"] and admission.physical_pass(a)
     return bool(
         a["accepted"]
         and a.get("publication_release", True)
@@ -1515,7 +1522,12 @@ def replay(path):
         a["exact"] = all(a["matched"].values())
     a["exact"] = all(a["matched"].values())
     if campaign:
-        a["matched"]["strict_precheck"] = a["strict_precheck"] == old["strict_precheck"] and not a["strict_precheck"]["issues"]
+        a["matched"]["strict_precheck"] = (
+            a["strict_precheck"] == old["strict_precheck"] and admission.precheck_pass(a)
+        )
+        a["matched"]["admission"] = (
+            admission.policy(a) == admission.policy(old) == admission.frozen_policy(path.parents[2])
+        )
         a["exact"] = all(a["matched"].values())
     a["certified"] = publishable(a) and a["exact"]
     save(path / "replay.json", a)

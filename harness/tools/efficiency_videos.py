@@ -26,7 +26,7 @@ def sources(folder, preview=False):
         if not r.get("root"):
             continue
         root = Path(r["root"])
-        passed = r.get("verified") if preview else r["strict"]
+        passed = r.get("verified") if preview else r.get("admitted", r["strict"])
         if passed:
             vid = read(Path(r["selected"]) / "video.json")
             verify(root, Path(vid["path"]), vid)

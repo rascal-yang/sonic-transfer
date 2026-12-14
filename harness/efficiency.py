@@ -1,5 +1,6 @@
 """Bounded first-exposure search. Fresh mode0 generation for each new reference."""
 
+import admission
 import json
 import os
 import subprocess
@@ -59,7 +60,10 @@ def freeze(record, files):
 
     (row,) = record["cases"]
     require(not row.get("mobile") and not row.get("proxy"), "unsupported search scope")
-    for p in (Path(__file__), Path(precision.__file__), Path(contact_quality.__file__)):
+    name = admission.policy(record["budget"]["trajectory"])
+    if name == admission.PHYSICAL:
+        require(row["task"] in admission.TASKS, "unsupported physical task")
+    for p in (Path(admission.__file__), Path(__file__), Path(precision.__file__), Path(contact_quality.__file__)):
         record["physics"]["acceptance_source_and_hash"][str(p)] = sha(p)
         files.append(p)
     review = HERE.parents[1] / ".agents/skills/task-success-criteria-review/SKILL.md"
@@ -68,7 +72,7 @@ def freeze(record, files):
     record["purpose"]["planned_changes"].append(
         "Campaign overrides baseline retry schedules. One direct transfer then measured G. "
         "Re-encode each bounded local arm/wrist and hand variant at requested reset, reproject G on its own measured trajectory. "
-        "Preserve scene, physics, original scoring reference, hand PD and all strict gates. No controller ablation."
+        "Preserve scene, physics, original scoring reference, hand PD and native task gates. No controller ablation."
     )
     record["purpose"]["invariants"] = [
         s.replace("fixed per-case", "fixed per-variant") for s in record["purpose"]["invariants"]
@@ -82,6 +86,7 @@ def freeze(record, files):
         ),
     )
     record["pipeline"].update(
+        admission=name,
         optimization_enabled=True,
         allowed_retry_changes=[
             "XY only within G",
@@ -109,6 +114,24 @@ def freeze(record, files):
         strict_contact=contact_quality.LIMITS,
         strict_bottle=precision.BOTTLE_LIMITS,
     )
+
+    if name == admission.PHYSICAL:
+        record["purpose"]["hypothesis"] = "Measure native task success after trajectory retargeting."
+        record["purpose"]["planned_changes"].append(
+            "Physical admission supersedes inherited publication rules. Motion fidelity, force "
+            "and extra support reviews are diagnostic. Keep native task gates and both exact replays."
+        )
+        record["purpose"]["invariants"] = [
+            "Preserve robot, controller, physics, original task predicate and exact commands on replay."
+        ]
+        record["pipeline"]["feedback_and_reflection_rules"] = (
+            "Stop at the first complete physical pass. Independently certify and verify the export."
+        )
+        record["pipeline"]["ordered_steps"][3] = "G and local search, log quality diagnostics"
+        record["physics"]["acceptance_thresholds"]["admission"] = (
+            "physical_v1: complete native physical pass plus independent and file replay. "
+            "Additional quality thresholds are diagnostic only."
+        )
 
 
 def classify(results):
@@ -290,7 +313,7 @@ def search(case):
                 if not j:
                     break
                 continue
-            if publishable(a) and not a["strict_precheck"]["issues"]:
+            if publishable(a) and admission.precheck_pass(a):
                 if time.monotonic() >= clock()["deadline"]:
                     return finish("timeout")
                 np.savez_compressed(
